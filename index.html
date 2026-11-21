@@ -1,0 +1,1071 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>МОУ «Средняя школа № 98» г. Волгограда — Официальный сайт</title>
+<style>
+  :root {
+    --primary: #1b4b82;
+    --primary-hover: #133660;
+    --primary-light: #eef4fb;
+    --accent: #0f766e;
+    --accent-light: #e6f4f1;
+    --bg-page: #f4f6f9;
+    --bg-card: #ffffff;
+    --text-main: #1e293b;
+    --text-muted: #64748b;
+    --border: #cbd5e1;
+    --error: #dc2626;
+    --error-bg: #fef2f2;
+    --success: #15803d;
+    --success-bg: #f0fdf4;
+    --warn: #b45309;
+    --warn-bg: #fffbeb;
+    --radius: 8px;
+    --shadow: 0 2px 6px rgba(15, 23, 42, 0.06);
+  }
+
+  body.high-contrast {
+    --primary: #000000;
+    --primary-hover: #222222;
+    --primary-light: #e5e5e5;
+    --accent: #000000;
+    --accent-light: #f0f0f0;
+    --bg-page: #ffffff;
+    --bg-card: #ffffff;
+    --text-main: #000000;
+    --text-muted: #000000;
+    --border: #000000;
+    font-size: 18px !important;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+    background: var(--bg-page);
+    color: var(--text-main);
+    line-height: 1.5;
+    font-size: 15px;
+  }
+
+  /* Контейнер сайта */
+  .site-wrapper {
+    max-width: 1200px;
+    margin: 0 auto;
+    background: var(--bg-card);
+    min-height: 100vh;
+    box-shadow: 0 0 24px rgba(0,0,0,0.04);
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* Глобальная шапка */
+  .site-header {
+    padding: 16px 24px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    align-items: center;
+    justify-content: space-between;
+    background: #fff;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    cursor: pointer;
+    text-decoration: none;
+    color: inherit;
+  }
+  .brand-logo {
+    width: 46px;
+    height: 46px;
+    background: var(--primary);
+    color: #fff;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 16px;
+    flex-shrink: 0;
+  }
+  .brand-title { font-weight: 700; font-size: 17px; color: var(--primary); line-height: 1.2; }
+  .brand-sub { font-size: 12px; color: var(--text-muted); }
+
+  /* Поиск в шапке */
+  .search-area { flex: 1; max-width: 440px; min-width: 260px; }
+  .search-box { display: flex; gap: 6px; }
+  .input-field {
+    width: 100%;
+    padding: 8px 12px;
+    border: 1.5px solid var(--border);
+    border-radius: 6px;
+    font-size: 14px;
+    color: var(--text-main);
+    background: #fff;
+    transition: 0.15s;
+  }
+  .input-field:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 3px rgba(27, 75, 130, 0.12); }
+  .input-field.input-error { border-color: var(--error); background: var(--error-bg); }
+  .search-tags { margin-top: 5px; font-size: 12px; color: var(--text-muted); display: flex; gap: 8px; flex-wrap: wrap; }
+  .tag-link { color: var(--primary); cursor: pointer; text-decoration: underline; background: none; border: none; font-size: 12px; }
+  .tag-link:hover { color: var(--primary-hover); }
+
+  .header-actions { display: flex; gap: 8px; align-items: center; }
+
+  /* Кнопки */
+  .btn {
+    padding: 8px 14px;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    border: 1.5px solid transparent;
+    transition: 0.15s;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    text-decoration: none;
+  }
+  .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+  .btn-primary { background: var(--primary); color: #fff; }
+  .btn-primary:hover:not(:disabled) { background: var(--primary-hover); }
+  .btn-secondary { background: #fff; color: var(--primary); border-color: var(--primary); }
+  .btn-secondary:hover:not(:disabled) { background: var(--primary-light); }
+  .btn-ghost { background: #f1f5f9; color: var(--text-main); border-color: var(--border); }
+  .btn-ghost:hover:not(:disabled) { background: #e2e8f0; }
+  .btn-sm { padding: 5px 10px; font-size: 13px; }
+
+  /* Глобальное меню */
+  .main-nav {
+    display: flex;
+    flex-wrap: wrap;
+    background: var(--primary);
+    padding: 0 16px;
+  }
+  .nav-item {
+    color: rgba(255,255,255,0.9);
+    padding: 12px 14px;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    border: none;
+    background: transparent;
+    border-bottom: 3px solid transparent;
+    transition: 0.15s;
+  }
+  .nav-item:hover { background: rgba(255,255,255,0.1); color: #fff; }
+  .nav-item.active { background: rgba(255,255,255,0.16); color: #fff; border-bottom-color: #fbbf24; font-weight: 600; }
+
+  /* Основная рабочая область */
+  .main-content { padding: 24px; flex: 1; }
+  .page-view { display: none; animation: fadeIn 0.18s ease; }
+  .page-view.active-view { display: block; }
+  @keyframes fadeIn { from { opacity: 0.4; } to { opacity: 1; } }
+
+  /* Хлебные крошки */
+  .breadcrumbs {
+    font-size: 13px;
+    color: var(--text-muted);
+    margin-bottom: 16px;
+    display: flex;
+    gap: 6px;
+    align-items: center;
+  }
+  .crumb-link { color: var(--primary); cursor: pointer; text-decoration: underline; }
+
+  h1 { font-size: 24px; color: var(--text-main); margin-bottom: 8px; }
+  h2 { font-size: 18px; color: var(--text-main); margin: 20px 0 12px; }
+  .lead-text { color: var(--text-muted); margin-bottom: 20px; font-size: 15px; }
+
+  /* Плашки и системные сообщения */
+  .alert {
+    padding: 12px 16px;
+    border-radius: var(--radius);
+    border-left: 4px solid;
+    margin-bottom: 18px;
+    font-size: 14px;
+  }
+  .alert-info { background: var(--primary-light); border-color: var(--primary); color: #1e3a8a; }
+  .alert-warn { background: var(--warn-bg); border-color: var(--warn); color: #92400e; }
+  .alert-error { background: var(--error-bg); border-color: var(--error); color: #991b1b; }
+  .alert-success { background: var(--success-bg); border-color: var(--success); color: #166534; }
+
+  .badge-date {
+    display: inline-block;
+    background: var(--accent-light);
+    color: var(--accent);
+    border: 1px solid #99f6e4;
+    padding: 4px 10px;
+    border-radius: 99px;
+    font-size: 12px;
+    font-weight: 600;
+    margin-bottom: 16px;
+  }
+
+  /* Сетки и карточки */
+  .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; margin-bottom: 24px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; margin-bottom: 24px; }
+  .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(360px, 1fr)); gap: 20px; }
+
+  .card {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 18px;
+    box-shadow: var(--shadow);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: 0.15s;
+  }
+  .card:hover { border-color: var(--primary); }
+  .card-role-tag { font-size: 11px; font-weight: 700; text-transform: uppercase; color: var(--accent); letter-spacing: 0.5px; margin-bottom: 6px; }
+  .card-title { font-size: 16px; font-weight: 700; margin-bottom: 8px; color: var(--text-main); }
+  .card-desc { font-size: 14px; color: var(--text-muted); margin-bottom: 16px; }
+  .card-meta { font-size: 12px; color: var(--text-muted); margin-bottom: 8px; }
+
+  .news-thumb {
+    height: 120px;
+    background: linear-gradient(135deg, #e2e8f0 0%, #cbd5e1 100%);
+    border-radius: 6px;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #475569;
+    font-size: 12px;
+    font-weight: 600;
+  }
+
+  /* Табы (вкладки) */
+  .tabs-bar { display: flex; gap: 8px; border-bottom: 2px solid var(--border); margin-bottom: 18px; flex-wrap: wrap; }
+  .tab-btn {
+    padding: 9px 16px;
+    background: transparent;
+    border: none;
+    border-bottom: 3px solid transparent;
+    margin-bottom: -2px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-muted);
+    cursor: pointer;
+  }
+  .tab-btn.active { color: var(--primary); border-bottom-color: var(--primary); }
+
+  /* Таблицы */
+  .data-table { width: 100%; border-collapse: collapse; margin-bottom: 20px; font-size: 14px; }
+  .data-table th, .data-table td { border: 1px solid var(--border); padding: 11px 14px; text-align: left; }
+  .data-table th { background: #f8fafc; font-weight: 600; color: var(--text-main); }
+  .data-table tr:hover td { background: #f8fafc; }
+
+  /* Боковое меню */
+  .sidebar-layout { display: grid; grid-template-columns: 260px 1fr; gap: 24px; }
+  @media (max-width: 768px) { .sidebar-layout { grid-template-columns: 1fr; } }
+  .side-menu { border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; }
+  .side-item {
+    display: block;
+    width: 100%;
+    text-align: left;
+    padding: 11px 14px;
+    background: #fff;
+    border: none;
+    border-bottom: 1px solid var(--border);
+    cursor: pointer;
+    font-size: 14px;
+    color: var(--text-main);
+  }
+  .side-item:last-child { border-bottom: none; }
+  .side-item.active { background: var(--primary-light); color: var(--primary); font-weight: 600; border-left: 4px solid var(--primary); }
+
+  /* Формы */
+  .form-group { margin-bottom: 14px; }
+  .form-label { display: block; font-weight: 600; font-size: 14px; margin-bottom: 5px; }
+  .error-hint { color: var(--error); font-size: 12px; margin-top: 4px; display: none; }
+  .error-hint.visible { display: block; }
+
+  /* Скелетон загрузки */
+  .skeleton-box {
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px;
+    margin-bottom: 16px;
+    background: #f8fafc;
+    display: none;
+  }
+  .skeleton-box.visible { display: block; }
+  .skel-line {
+    height: 14px;
+    background: linear-gradient(90deg, #e2e8f0 25%, #f1f5f9 50%, #e2e8f0 75%);
+    background-size: 200% 100%;
+    animation: shimmer 1.2s infinite;
+    border-radius: 4px;
+    margin-bottom: 10px;
+  }
+  @keyframes shimmer { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
+
+  /* Подвал */
+  .site-footer {
+    background: #f8fafc;
+    border-top: 1px solid var(--border);
+    padding: 18px 24px;
+    font-size: 13px;
+    color: var(--text-muted);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 12px;
+  }
+</style>
+</head>
+<body>
+
+<div class="site-wrapper">
+  <!-- ГЛОБАЛЬНАЯ ШАПКА -->
+  <header class="site-header">
+    <a class="brand" onclick="navigate('WF-01')">
+      <div class="brand-logo">98</div>
+      <div>
+        <div class="brand-title">МОУ «Средняя школа № 98»</div>
+        <div class="brand-sub">Учебный проект редизайна портала • г. Волгоград</div>
+      </div>
+    </a>
+
+    <!-- ПОИСК -->
+    <div class="search-area">
+      <div class="search-box">
+        <input type="text" id="globalSearchInput" class="input-field" placeholder="Поиск по документам, меню, вакансиям..." onkeydown="if(event.key==='Enter') executeSearch()">
+        <button class="btn btn-primary" onclick="executeSearch()">Найти</button>
+      </div>
+      <div class="search-tags">
+        <span>Популярное:</span>
+        <button class="tag-link" onclick="quickSearch('меню')">#меню</button>
+        <button class="tag-link" onclick="quickSearch('1 класс')">#1класс</button>
+        <button class="tag-link" onclick="quickSearch('вакансии')">#вакансии</button>
+      </div>
+    </div>
+
+    <div class="header-actions">
+      <button class="btn btn-ghost btn-sm" onclick="document.body.classList.toggle('high-contrast')">👁 Слабовидящим</button>
+      <button class="btn btn-secondary btn-sm" onclick="navigate('WF-10')">Вход в кабинет</button>
+    </div>
+  </header>
+
+  <!-- ГЛОБАЛЬНОЕ МЕНЮ -->
+  <nav class="main-nav" id="mainNav">
+    <button class="nav-item active" data-target="WF-01" onclick="navigate('WF-01')">Главная</button>
+    <button class="nav-item" data-target="WF-02" onclick="navigate('WF-02')">Сведения об ОО</button>
+    <button class="nav-item" data-target="WF-03" onclick="navigate('WF-03')">Прием в школу</button>
+    <button class="nav-item" data-target="WF-04" onclick="navigate('WF-04')">Вакансии и места</button>
+    <button class="nav-item" data-target="WF-05" onclick="navigate('WF-05')">Летний лагерь</button>
+    <button class="nav-item" data-target="WF-06" onclick="navigate('WF-06')">Новости и события</button>
+    <button class="nav-item" data-target="WF-08" onclick="navigate('WF-08')">Документы и меню</button>
+    <button class="nav-item" data-target="WF-09" onclick="navigate('WF-09')">Контакты</button>
+  </nav>
+
+  <!-- РАБОЧАЯ ОБЛАСТЬ ЭКРАНОВ -->
+  <main class="main-content">
+
+    <!-- WF-01: ГЛАВНАЯ СТРАНИЦА -->
+    <section class="page-view active-view" id="view-WF-01">
+      <div class="alert alert-info">
+        <strong>Добро пожаловать на официальный сайт МОУ СШ № 98!</strong> Используйте быстрые разделы ниже для перехода к расписанию, меню, правилам приема и вакансиям.
+      </div>
+
+      <h2>Быстрый переход к популярным разделам</h2>
+      <div class="grid-4">
+        <div class="card">
+          <div>
+            <div class="card-role-tag">Родителям</div>
+            <div class="card-title">Прием в школу (1–11 кл.)</div>
+            <div class="card-desc">Сроки подачи документов, закрепленная территория и бланки заявлений.</div>
+          </div>
+          <button class="btn btn-primary btn-sm" onclick="navigate('WF-03')">Правила приема →</button>
+        </div>
+
+        <div class="card">
+          <div>
+            <div class="card-role-tag">Питание</div>
+            <div class="card-title">Ежедневное меню столовой</div>
+            <div class="card-desc">Актуальный рацион горячего питания для 1–4 и 5–11 классов по датам.</div>
+          </div>
+          <button class="btn btn-primary btn-sm" onclick="openDocsTab('menu')">Открыть меню →</button>
+        </div>
+
+        <div class="card">
+          <div>
+            <div class="card-role-tag">Соискателям</div>
+            <div class="card-title">Вакансии и свободные места</div>
+            <div class="card-desc">Открытые педагогические ставки и наличие мест для перевода учеников.</div>
+          </div>
+          <button class="btn btn-primary btn-sm" onclick="navigate('WF-04')">Смотреть вакансии →</button>
+        </div>
+
+        <div class="card">
+          <div>
+            <div class="card-role-tag">Педагогам</div>
+            <div class="card-title">Рабочие приказы и бланки</div>
+            <div class="card-desc">Локальные акты, графики аттестации и методические документы.</div>
+          </div>
+          <button class="btn btn-secondary btn-sm" onclick="openDocsTab('orders')">Перейти в архив →</button>
+        </div>
+      </div>
+
+      <h2>Свежие новости и объявления</h2>
+      <div class="grid-3">
+        <div class="card">
+          <div>
+            <div class="news-thumb">Фотоотчет: Олимпиада по информатике</div>
+            <div class="card-meta">14.11.2026 • События</div>
+            <div class="card-title">Итоги муниципального этапа ВсОШ</div>
+            <div class="card-desc">Ученики 9–11 классов заняли 4 призовых места по программированию и математике.</div>
+          </div>
+          <button class="btn btn-ghost btn-sm" onclick="openNewsDetail('Итоги муниципального этапа ВсОШ', '14.11.2026', 'События')">Читать далее →</button>
+        </div>
+
+        <div class="card">
+          <div>
+            <div class="news-thumb">Объявление для родителей</div>
+            <div class="card-meta">11.11.2026 • Объявления</div>
+            <div class="card-title">График родительских собраний в ноябре</div>
+            <div class="card-desc">Расписание встреч с классными руководителями и администрацией по параллелям.</div>
+          </div>
+          <button class="btn btn-ghost btn-sm" onclick="openNewsDetail('График родительских собраний в ноябре', '11.11.2026', 'Объявления')">Читать далее →</button>
+        </div>
+
+        <div class="card">
+          <div>
+            <div class="news-thumb">Школьное питание</div>
+            <div class="card-meta">09.11.2026 • Питание</div>
+            <div class="card-title">Обновление осеннего 10-дневного меню</div>
+            <div class="card-desc">В раздел «Документы и меню» загружены утвержденные таблицы рациона на текущую неделю.</div>
+          </div>
+          <button class="btn btn-ghost btn-sm" onclick="openNewsDetail('Обновление осеннего 10-дневного меню', '09.11.2026', 'Питание')">Читать далее →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- WF-02: СВЕДЕНИЯ ОБ ОО -->
+    <section class="page-view" id="view-WF-02">
+      <div class="breadcrumbs"><span class="crumb-link" onclick="navigate('WF-01')">Главная</span> / <span>Сведения об образовательной организации</span></div>
+      <h1>Сведения об образовательной организации</h1>
+      <p class="lead-text">Обязательный раздел в соответствии со ст. 29 Федерального закона «Об образовании в РФ».</p>
+
+      <div class="sidebar-layout">
+        <div class="side-menu">
+          <button class="side-item active" onclick="selectSideSection(this, 'Основные сведения', 'Полное наименование: Муниципальное общеобразовательное учреждение «Средняя школа № 98 Краснооктябрьского района Волгограда». Дата создания: 1968 год. Режим работы: Пн–Сб с 08:00 до 19:00.')">1. Основные сведения</button>
+          <button class="side-item" onclick="selectSideSection(this, 'Структура и органы управления', 'Управление осуществляется директором школы (Иванова Е.П.), Педагогическим советом и Управляющим советом родителей.')">2. Структура и органы управления</button>
+          <button class="side-item" onclick="selectSideSection(this, 'Документы (Устав, лицензия)', 'Устав МОУ СШ № 98 (PDF, 2.4 МБ), Лицензия на образовательную деятельность № 1452, Свидетельство о госаккредитации.')">3. Документы</button>
+          <button class="side-item" onclick="selectSideSection(this, 'Руководство и педсостав', 'В школе работают 48 педагогов, из них 26 имеют высшую квалификационную категорию.')">4. Руководство и педсостав</button>
+        </div>
+        <div class="card">
+          <div>
+            <span class="badge-date">Проверено и актуально на: 19.11.2026</span>
+            <h2 id="ooSubTitle" style="margin-top:0;">Основные сведения</h2>
+            <p id="ooSubText">Полное наименование: Муниципальное общеобразовательное учреждение «Средняя школа № 98 Краснооктябрьского района Волгограда». Дата создания: 1968 год. Режим работы: Пн–Сб с 08:00 до 19:00.</p>
+          </div>
+          <div style="margin-top:16px;">
+            <button class="btn btn-secondary btn-sm" onclick="navigate('WF-08')">Перейти ко всем документам →</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- WF-03: ПРИЕМ В ШКОЛУ -->
+    <section class="page-view" id="view-WF-03">
+      <div class="breadcrumbs"><span class="crumb-link" onclick="navigate('WF-01')">Главная</span> / <span>Прием в школу</span></div>
+      <h1>Прием и перевод обучающихся</h1>
+      <span class="badge-date">Актуально на: 19.11.2026</span>
+
+      <div class="grid-3">
+        <div class="card">
+          <div>
+            <div class="card-role-tag">Шаг 1</div>
+            <div class="card-title">Проверка свободных мест</div>
+            <div class="card-desc">Убедитесь в наличии вакантных мест в нужной параллели классов перед подачей заявления.</div>
+          </div>
+          <button class="btn btn-secondary btn-sm" onclick="openVacancyTab('seats')">Проверить места в классах →</button>
+        </div>
+        <div class="card">
+          <div>
+            <div class="card-role-tag">Шаг 2</div>
+            <div class="card-title">Подготовка пакета документов</div>
+            <div class="card-desc">Паспорт родителя, свидетельство о рождении ребенка, справка о регистрации по месту жительства.</div>
+          </div>
+          <button class="btn btn-primary btn-sm" onclick="openDocsTab('forms')">Скачать бланк заявления →</button>
+        </div>
+        <div class="card">
+          <div>
+            <div class="card-role-tag">Шаг 3</div>
+            <div class="card-title">Подача заявления</div>
+            <div class="card-desc">Лично в приемной директора (каб. 104, Вт/Чт 14:00–17:00) или через портал Госуслуг.</div>
+          </div>
+          <button class="btn btn-ghost btn-sm" onclick="navigate('WF-09')">Записаться на прием →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- WF-04: ВАКАНСИИ И СВОБОДНЫЕ МЕСТА -->
+    <section class="page-view" id="view-WF-04">
+      <div class="breadcrumbs"><span class="crumb-link" onclick="navigate('WF-01')">Главная</span> / <span>Вакансии и свободные места</span></div>
+      <h1>Вакансии и свободные места</h1>
+      <span class="badge-date">Актуально на: 19.11.2026 (обновляется еженедельно)</span>
+
+      <div class="tabs-bar">
+        <button class="tab-btn active" id="tabVacTeachers" onclick="switchVacTab('teachers')">Вакансии для педагогов (3)</button>
+        <button class="tab-btn" id="tabVacSeats" onclick="switchVacTab('seats')">Свободные места в классах</button>
+      </div>
+
+      <div id="vacTeachersBlock">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Должность</th>
+              <th>Нагрузка</th>
+              <th>Требования</th>
+              <th>Действие</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Учитель математики и информатики</strong></td>
+              <td>24 часа в неделю (5–9 классы)</td>
+              <td>Высшее педагогическое образование, справка об отсутствии судимости</td>
+              <td><button class="btn btn-primary btn-sm" onclick="applyForVacancy('Учитель математики и информатики')">Отправить резюме →</button></td>
+            </tr>
+            <tr>
+              <td><strong>Учитель начальных классов</strong></td>
+              <td>1 ставка (3 класс)</td>
+              <td>Высшее или среднее профессиональное образование</td>
+              <td><button class="btn btn-primary btn-sm" onclick="applyForVacancy('Учитель начальных классов')">Отправить резюме →</button></td>
+            </tr>
+            <tr>
+              <td><strong>Педагог-психолог</strong></td>
+              <td>0,5 ставки</td>
+              <td>Профильное образование</td>
+              <td><button class="btn btn-primary btn-sm" onclick="applyForVacancy('Педагог-психолог')">Отправить резюме →</button></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div id="vacSeatsBlock" style="display:none;">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Параллель</th>
+              <th>Всего мест</th>
+              <th>Занято</th>
+              <th>Свободно для перевода</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>1 классы (3 класса)</td><td>75</td><td>73</td><td><strong>2 места</strong></td></tr>
+            <tr><td>5 классы (3 класса)</td><td>75</td><td>75</td><td>0 мест</td></tr>
+            <tr><td>8 классы (2 класса)</td><td>50</td><td>47</td><td><strong>3 места</strong></td></tr>
+            <tr><td>10 класс (профильный)</td><td>25</td><td>22</td><td><strong>3 места</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- WF-05: ЛЕТНИЙ ЛАГЕРЬ -->
+    <section class="page-view" id="view-WF-05">
+      <div class="breadcrumbs"><span class="crumb-link" onclick="navigate('WF-01')">Главная</span> / <span>Летний лагерь</span></div>
+      <h1>Пришкольный оздоровительный лагерь «Солнышко»</h1>
+      <span class="badge-date">Сезон 2026–2027 • Прием заявок открыт</span>
+      <div class="grid-2">
+        <div class="card">
+          <div>
+            <div class="card-title">График смен и режим работы</div>
+            <p class="card-desc">1 смена: 01.06.2027 – 21.06.2027 (21 календарный день). Режим пребывания детей: с 08:30 до 14:30 с двухразовым горячим питанием.</p>
+          </div>
+          <button class="btn btn-primary btn-sm" onclick="openDocsTab('forms')">Скачать заявление в лагерь →</button>
+        </div>
+        <div class="card">
+          <div>
+            <div class="card-title">Необходимые документы</div>
+            <p class="card-desc">Заявление родителя, копия свидетельства о рождении, медицинская справка формы 079/у, копия полиса ОМС.</p>
+          </div>
+          <button class="btn btn-secondary btn-sm" onclick="navigate('WF-09')">Задать вопрос начальнику лагеря</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- WF-06: НОВОСТИ И СОБЫТИЯ -->
+    <section class="page-view" id="view-WF-06">
+      <div class="breadcrumbs"><span class="crumb-link" onclick="navigate('WF-01')">Главная</span> / <span>Новости и события</span></div>
+      <h1>Новости и события школы</h1>
+
+      <div class="tabs-bar">
+        <button class="tab-btn active" onclick="filterNews(this, 'all')">Все публикации (3)</button>
+        <button class="tab-btn" onclick="filterNews(this, 'events')">События</button>
+        <button class="tab-btn" onclick="filterNews(this, 'ads')">Объявления</button>
+      </div>
+
+      <div class="grid-3" id="newsGrid">
+        <div class="card news-card" data-cat="events">
+          <div>
+            <div class="news-thumb">Фотоотчет: Олимпиада</div>
+            <div class="card-meta">14.11.2026 • События</div>
+            <div class="card-title">Итоги муниципального этапа ВсОШ</div>
+            <div class="card-desc">Ученики 9–11 классов заняли 4 призовых места по информатике и математике.</div>
+          </div>
+          <button class="btn btn-primary btn-sm" onclick="openNewsDetail('Итоги муниципального этапа ВсОШ', '14.11.2026', 'События')">Открыть статью →</button>
+        </div>
+        <div class="card news-card" data-cat="ads">
+          <div>
+            <div class="news-thumb">Объявление</div>
+            <div class="card-meta">11.11.2026 • Объявления</div>
+            <div class="card-title">График родительских собраний в ноябре</div>
+            <div class="card-desc">Встречи пройдут в очном формате в учебных кабинетах согласно расписанию.</div>
+          </div>
+          <button class="btn btn-primary btn-sm" onclick="openNewsDetail('График родительских собраний в ноябре', '11.11.2026', 'Объявления')">Открыть статью →</button>
+        </div>
+        <div class="card news-card" data-cat="ads">
+          <div>
+            <div class="news-thumb">Питание</div>
+            <div class="card-meta">09.11.2026 • Объявления</div>
+            <div class="card-title">Обновление осеннего 10-дневного меню</div>
+            <div class="card-desc">Опубликованы технологические карты и ежедневное меню в формате XLSX.</div>
+          </div>
+          <button class="btn btn-primary btn-sm" onclick="openNewsDetail('Обновление осеннего 10-дневного меню', '09.11.2026', 'Объявления')">Открыть статью →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- WF-07: СТРАНИЦА ОТДЕЛЬНОЙ НОВОСТИ -->
+    <section class="page-view" id="view-WF-07">
+      <div class="breadcrumbs">
+        <span class="crumb-link" onclick="navigate('WF-01')">Главная</span> /
+        <span class="crumb-link" onclick="navigate('WF-06')">Новости</span> /
+        <span id="newsCrumbTitle">Публикация</span>
+      </div>
+      <div class="card">
+        <div>
+          <div class="card-meta" id="newsDetailMeta">14.11.2026 • События</div>
+          <h1 id="newsDetailTitle">Итоги муниципального этапа ВсОШ</h1>
+          <div class="news-thumb" style="height:200px; margin:16px 0;">Полноразмерная фотография мероприятия</div>
+          <p style="margin-bottom:12px;">Команда обучающихся МОУ «Средняя школа № 98» успешно выступила на муниципальном этапе Всероссийской олимпиады школьников по информатике, математике и физике.</p>
+          <p style="margin-bottom:18px;">Администрация школы выражает благодарность педагогам-наставникам за качественную подготовку призеров и победителей.</p>
+        </div>
+        <div>
+          <button class="btn btn-secondary" onclick="navigate('WF-06')">← Вернуться к списку новостей</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- WF-08: ДОКУМЕНТЫ И МЕНЮ -->
+    <section class="page-view" id="view-WF-08">
+      <div class="breadcrumbs"><span class="crumb-link" onclick="navigate('WF-01')">Главная</span> / <span>Документы и меню</span></div>
+      <h1>Документы и ежедневное меню</h1>
+      <span class="badge-date">Актуально на: 19.11.2026</span>
+
+      <div class="tabs-bar">
+        <button class="tab-btn active" id="docTabMenu" onclick="switchDocTab('menu')">Ежедневное меню столовой</button>
+        <button class="tab-btn" id="docTabForms" onclick="switchDocTab('forms')">Бланки заявлений родителям</button>
+        <button class="tab-btn" id="docTabOrders" onclick="switchDocTab('orders')">Приказы и регламенты</button>
+      </div>
+
+      <div style="margin-bottom:14px; display:flex; gap:10px; align-items:center; flex-wrap:wrap;">
+        <label style="font-weight:600; font-size:14px;">Фильтр по дате:</label>
+        <input type="date" class="input-field" style="width:auto;" value="2026-11-19" onchange="alert('Таблица отфильтрована по выбранной дате: ' + this.value)">
+      </div>
+
+      <div id="docMenuBlock">
+        <table class="data-table">
+          <thead>
+            <tr><th>Наименование файла</th><th>Дата</th><th>Формат / Размер</th><th>Скачать</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Ежедневное меню горячего питания (1–4 классы) на 19.11.2026</strong></td>
+              <td>19.11.2026</td>
+              <td>XLSX • 48 КБ</td>
+              <td><button class="btn btn-primary btn-sm" onclick="simulateDownload('menu_1_4_19_11_2026.xlsx')">Скачать XLSX</button></td>
+            </tr>
+            <tr>
+              <td><strong>Ежедневное меню горячего питания (5–11 классы) на 19.11.2026</strong></td>
+              <td>19.11.2026</td>
+              <td>XLSX • 52 КБ</td>
+              <td><button class="btn btn-primary btn-sm" onclick="simulateDownload('menu_5_11_19_11_2026.xlsx')">Скачать XLSX</button></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div id="docFormsBlock" style="display:none;">
+        <table class="data-table">
+          <thead>
+            <tr><th>Наименование бланка</th><th>Дата обновления</th><th>Формат</th><th>Скачать</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Заявление о приеме ребенка в 1 класс (форма 2026)</strong></td>
+              <td>01.11.2026</td>
+              <td>PDF • 120 КБ</td>
+              <td><button class="btn btn-primary btn-sm" onclick="simulateDownload('zayavlenie_1_klass.pdf')">Скачать PDF</button></td>
+            </tr>
+            <tr>
+              <td><strong>Заявление в пришкольный летний лагерь</strong></td>
+              <td>10.11.2026</td>
+              <td>DOCX • 64 КБ</td>
+              <td><button class="btn btn-primary btn-sm" onclick="simulateDownload('zayavlenie_lager.docx')">Скачать DOCX</button></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div id="docOrdersBlock" style="display:none;">
+        <table class="data-table">
+          <thead>
+            <tr><th>Документ</th><th>Номер и дата</th><th>Формат</th><th>Скачать</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Календарный учебный график на 2026–2027 учебный год</strong></td>
+              <td>Приказ № 112 от 01.09.2026</td>
+              <td>PDF • 310 КБ</td>
+              <td><button class="btn btn-primary btn-sm" onclick="simulateDownload('grafik_2026_2027.pdf')">Скачать PDF</button></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- WF-09: КОНТАКТЫ И ОБРАТНАЯ СВЯЗЬ -->
+    <section class="page-view" id="view-WF-09">
+      <div class="breadcrumbs"><span class="crumb-link" onclick="navigate('WF-01')">Главная</span> / <span>Контакты и обратная связь</span></div>
+      <h1>Контакты и электронная приемная</h1>
+
+      <div class="grid-2">
+        <div class="card">
+          <div>
+            <div class="card-title">Реквизиты и адрес школы</div>
+            <p class="card-desc"><strong>Адрес:</strong> 400007, г. Волгоград, Краснооктябрьский район, ул. Школьная, д. 98.</p>
+            <p class="card-desc"><strong>Телефон приемной:</strong> +7 (8442) 00-00-01</p>
+            <p class="card-desc"><strong>Email:</strong> school98@volgadmin.ru</p>
+            <div class="news-thumb" style="height:150px;">Интерактивная схема проезда (Яндекс.Карты)</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div>
+            <div class="card-title">Форма обращения / Отклик на вакансию</div>
+
+            <div class="alert alert-error" id="formErrorBanner" style="display:none;">
+              <strong>Ошибка заполнения формы:</strong> проверьте подсвеченные поля ниже. Введенные ранее данные сохранены.
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Тема обращения *</label>
+              <select id="contactTopic" class="input-field">
+                <option value="general">Общий вопрос администрации</option>
+                <option value="vacancy">Вопрос по вакансии / Отправка резюме</option>
+                <option value="admission">Прием и перевод в школу</option>
+                <option value="food">Организация горячего питания</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Ваше ФИО *</label>
+              <input type="text" id="contactName" class="input-field" placeholder="Например: Смирнова Анна Сергеевна">
+              <div class="error-hint" id="errName">Пожалуйста, укажите ваше ФИО (не менее 3 символов).</div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Email для ответа *</label>
+              <input type="email" id="contactEmail" class="input-field" placeholder="name@example.ru">
+              <div class="error-hint" id="errEmail">Укажите корректный адрес электронной почты с символом @.</div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Текст сообщения / Ссылка на резюме *</label>
+              <textarea id="contactMsg" class="input-field" rows="3" placeholder="Опишите ваш вопрос или укажите опыт работы..."></textarea>
+              <div class="error-hint" id="errMsg">Текст обращения не может быть пустым.</div>
+            </div>
+
+            <button class="btn btn-primary" onclick="submitContactForm()">Отправить обращение</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- WF-10: ВХОД И ЛИЧНЫЙ КАБИНЕТ -->
+    <section class="page-view" id="view-WF-10">
+      <div class="breadcrumbs"><span class="crumb-link" onclick="navigate('WF-01')">Главная</span> / <span>Вход в личный кабинет</span></div>
+      <h1>Авторизация сотрудников</h1>
+
+      <div class="alert alert-warn">
+        <strong>Обратите внимание:</strong> Вход в личный кабинет предназначен <strong>только для штатных педагогов и администраторов</strong> для публикации приказов и меню. Родителям и ученикам регистрация не требуется — все бланки, расписание и меню доступны открыто в разделе «Документы и меню».
+      </div>
+
+      <div style="max-width:460px;">
+        <div class="card">
+          <div>
+            <div class="alert alert-error" id="loginErrorBanner" style="display:none;">
+              <strong>Ошибка авторизации:</strong> неверный логин или пустой пароль. Логин сохранен для исправления.
+            </div>
+            <div class="form-group">
+              <label class="form-label">Служебный логин или Email *</label>
+              <input type="text" id="loginUser" class="input-field" placeholder="operator@school98.ru">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Пароль *</label>
+              <input type="password" id="loginPass" class="input-field" placeholder="Введите пароль">
+            </div>
+            <div style="display:flex; gap:10px;">
+              <button class="btn btn-primary" onclick="submitLogin()">Войти в панель</button>
+              <button class="btn btn-ghost" onclick="navigate('WF-01')">На главную</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- WF-11: РЕЗУЛЬТАТЫ ПОИСКА + СОСТОЯНИЕ ЗАГРУЗКИ -->
+    <section class="page-view" id="view-WF-11">
+      <div class="breadcrumbs"><span class="crumb-link" onclick="navigate('WF-01')">Главная</span> / <span>Результаты поиска</span></div>
+      <h1>Поиск по сайту: «<span id="searchQueryDisplay">меню</span>»</h1>
+
+      <!-- Состояние загрузки (Скелетон) -->
+      <div class="skeleton-box" id="searchSkeleton">
+        <div style="font-size:12px; font-weight:600; color:var(--primary); margin-bottom:8px;">Выполняется поиск по базе документов...</div>
+        <div class="skel-line" style="width:75%;"></div>
+        <div class="skel-line" style="width:52%;"></div>
+      </div>
+
+      <div id="searchResultsList">
+        <div class="card" style="margin-bottom:12px;">
+          <div>
+            <div class="card-meta">Раздел: Документы и меню • Дата: 19.11.2026</div>
+            <div class="card-title">[XLSX] Ежедневное меню горячего питания (1–4 классы)</div>
+            <div class="card-desc">Утвержденный рацион питания учащихся начальной школы.</div>
+          </div>
+          <div><button class="btn btn-primary btn-sm" onclick="openDocsTab('menu')">Перейти к скачиванию →</button></div>
+        </div>
+
+        <div class="card">
+          <div>
+            <div class="card-meta">Раздел: Новости и события • Дата: 09.11.2026</div>
+            <div class="card-title">Обновление осеннего 10-дневного меню</div>
+            <div class="card-desc">Информация об обновлении меню в разделе документов.</div>
+          </div>
+          <div><button class="btn btn-secondary btn-sm" onclick="navigate('WF-06')">Открыть в новостях →</button></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- WF-12: ПУСТОЙ РЕЗУЛЬТАТ ПОИСКА -->
+    <section class="page-view" id="view-WF-12">
+      <div class="breadcrumbs"><span class="crumb-link" onclick="navigate('WF-01')">Главная</span> / <span>Результаты поиска</span></div>
+      <h1>По запросу «<span id="emptyQueryDisplay">миню сентябрь</span>» ничего не найдено</h1>
+
+      <div class="alert alert-info">
+        <strong>Ничего не найдено:</strong> Возможно, в запросе допущена опечатка или запрашиваемый документ находится в тематическом архиве.
+      </div>
+
+      <div class="card">
+        <div>
+          <div class="card-title">Рекомендуемые действия для продолжения работы:</div>
+          <p class="card-desc">Проверьте правильность написания слов в строке поиска вверху страницы или перейдите напрямую в нужный раздел:</p>
+          <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <button class="btn btn-primary" onclick="openDocsTab('menu')">Перейти в «Документы и меню» →</button>
+            <button class="btn btn-secondary" onclick="navigate('WF-04')">Открыть «Вакансии и места»</button>
+            <button class="btn btn-ghost" onclick="navigate('WF-03')">Правила приема в школу</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- WF-14: СОСТОЯНИЕ УСПЕШНОЙ ОТПРАВКИ / ОПЕРАЦИИ -->
+    <section class="page-view" id="view-WF-14">
+      <div class="breadcrumbs"><span class="crumb-link" onclick="navigate('WF-01')">Главная</span> / <span>Статус операции</span></div>
+      <div class="alert alert-success">
+        <strong>Операция успешно выполнена!</strong> Ваше обращение зарегистрировано в системе школы.
+      </div>
+      <div class="card">
+        <div>
+          <div class="card-title" id="successTitle">Обращение № 2026-108 принято к рассмотрению</div>
+          <p class="card-desc" id="successDesc">Уведомление направлено на указанный вами адрес электронной почты. Регламентный срок ответа администрации — до 3 рабочих дней.</p>
+          <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <button class="btn btn-primary" onclick="navigate('WF-01')">Вернуться на главную</button>
+            <button class="btn btn-secondary" onclick="navigate('WF-09')">Отправить новое обращение</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div>© 2026 Учебный прототип редизайна сайта МОУ «Средняя школа № 98» (ЛР № 6, ВолгГТУ).</div>
+    <div>Телефон приемной: +7 (8442) 00-00-01 • Email: school98@volgadmin.ru</div>
+  </footer>
+</div>
+
+<script>
+  function navigate(pageId, showLoader = false) {
+    document.querySelectorAll('.page-view').forEach(el => el.classList.remove('active-view'));
+    const target = document.getElementById('view-' + pageId);
+    if (target) target.classList.add('active-view');
+
+    document.querySelectorAll('.nav-item').forEach(btn => {
+      btn.classList.toggle('active', btn.getAttribute('data-target') === pageId);
+    });
+
+    if (pageId === 'WF-11') {
+      const skel = document.getElementById('searchSkeleton');
+      if (showLoader) {
+        skel.classList.add('visible');
+        setTimeout(() => skel.classList.remove('visible'), 600);
+      } else {
+        skel.classList.remove('visible');
+      }
+    }
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function executeSearch() {
+    const raw = document.getElementById('globalSearchInput').value.trim();
+    if (!raw) {
+      alert('Введите поисковый запрос (например: меню, вакансии или 1 класс).');
+      document.getElementById('globalSearchInput').focus();
+      return;
+    }
+    const q = raw.toLowerCase();
+    if (q.includes('миню') || q.includes('пуст') || q.includes('абракадабра')) {
+      document.getElementById('emptyQueryDisplay').textContent = raw;
+      navigate('WF-12');
+    } else {
+      document.getElementById('searchQueryDisplay').textContent = raw;
+      navigate('WF-11', true);
+    }
+  }
+
+  function quickSearch(query) {
+    document.getElementById('globalSearchInput').value = query;
+    executeSearch();
+  }
+
+  function openDocsTab(tab) {
+    navigate('WF-08');
+    switchDocTab(tab);
+  }
+
+  function switchDocTab(tab) {
+    document.getElementById('docMenuBlock').style.display = tab === 'menu' ? 'block' : 'none';
+    document.getElementById('docFormsBlock').style.display = tab === 'forms' ? 'block' : 'none';
+    document.getElementById('docOrdersBlock').style.display = tab === 'orders' ? 'block' : 'none';
+
+    document.getElementById('docTabMenu').classList.toggle('active', tab === 'menu');
+    document.getElementById('docTabForms').classList.toggle('active', tab === 'forms');
+    document.getElementById('docTabOrders').classList.toggle('active', tab === 'orders');
+  }
+
+  function openVacancyTab(tab) {
+    navigate('WF-04');
+    switchVacTab(tab);
+  }
+
+  function switchVacTab(tab) {
+    document.getElementById('vacTeachersBlock').style.display = tab === 'teachers' ? 'block' : 'none';
+    document.getElementById('vacSeatsBlock').style.display = tab === 'seats' ? 'block' : 'none';
+    document.getElementById('tabVacTeachers').classList.toggle('active', tab === 'teachers');
+    document.getElementById('tabVacSeats').classList.toggle('active', tab === 'seats');
+  }
+
+  function applyForVacancy(roleName) {
+    navigate('WF-09');
+    document.getElementById('contactTopic').value = 'vacancy';
+    document.getElementById('contactMsg').value = 'Здравствуйте! Хочу откликнуться на вакансию «' + roleName + '». Опыт работы: ';
+    clearFormErrors();
+  }
+
+  function clearFormErrors() {
+    document.getElementById('formErrorBanner').style.display = 'none';
+    ['contactName', 'contactEmail', 'contactMsg'].forEach(id => document.getElementById(id).classList.remove('input-error'));
+    ['errName', 'errEmail', 'errMsg'].forEach(id => document.getElementById(id).classList.remove('visible'));
+  }
+
+  function submitContactForm() {
+    clearFormErrors();
+    const name = document.getElementById('contactName').value.trim();
+    const email = document.getElementById('contactEmail').value.trim();
+    const msg = document.getElementById('contactMsg').value.trim();
+    let hasError = false;
+
+    if (name.length < 3) {
+      document.getElementById('contactName').classList.add('input-error');
+      document.getElementById('errName').classList.add('visible');
+      hasError = true;
+    }
+    if (!email.includes('@') || !email.includes('.')) {
+      document.getElementById('contactEmail').classList.add('input-error');
+      document.getElementById('errEmail').classList.add('visible');
+      hasError = true;
+    }
+    if (msg.length < 5) {
+      document.getElementById('contactMsg').classList.add('input-error');
+      document.getElementById('errMsg').classList.add('visible');
+      hasError = true;
+    }
+
+    if (hasError) {
+      document.getElementById('formErrorBanner').style.display = 'block';
+      return;
+    }
+
+    document.getElementById('successTitle').textContent = 'Обращение № 2026-109 от ' + name + ' успешно отправлено';
+    document.getElementById('successDesc').textContent = 'Ответ будет направлен на ' + email + ' в течение 3 рабочих дней.';
+    navigate('WF-14');
+  }
+
+  function submitLogin() {
+    const u = document.getElementById('loginUser').value.trim();
+    const p = document.getElementById('loginPass').value.trim();
+    const err = document.getElementById('loginErrorBanner');
+    if (!u || !p) {
+      err.style.display = 'block';
+      document.getElementById('loginPass').classList.add('input-error');
+      return;
+    }
+    err.style.display = 'none';
+    document.getElementById('loginPass').classList.remove('input-error');
+    document.getElementById('successTitle').textContent = 'Вход выполнен: ' + u;
+    document.getElementById('successDesc').textContent = 'Вы авторизованы в панели публикации документов МОУ СШ № 98.';
+    navigate('WF-14');
+  }
+
+  function selectSideSection(btn, title, text) {
+    document.querySelectorAll('.side-item').forEach(el => el.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById('ooSubTitle').textContent = title;
+    document.getElementById('ooSubText').textContent = text;
+  }
+
+  function openNewsDetail(title, date, cat) {
+    document.getElementById('newsCrumbTitle').textContent = title;
+    document.getElementById('newsDetailTitle').textContent = title;
+    document.getElementById('newsDetailMeta').textContent = date + ' • ' + cat;
+    navigate('WF-07');
+  }
+
+  function filterNews(btn, cat) {
+    document.querySelectorAll('#view-WF-06 .tab-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    document.querySelectorAll('.news-card').forEach(card => {
+      card.style.display = (cat === 'all' || card.getAttribute('data-cat') === cat) ? 'flex' : 'none';
+    });
+  }
+
+  function simulateDownload(filename) {
+    alert('Файл скачивается: ' + filename);
+  }
+</script>
+</body>
+</html>
