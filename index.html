@@ -49,7 +49,6 @@
     font-size: 15px;
   }
 
-  /* Контейнер сайта */
   .site-wrapper {
     max-width: 1200px;
     margin: 0 auto;
@@ -96,8 +95,8 @@
   .brand-sub { font-size: 12px; color: var(--text-muted); }
 
   /* Поиск в шапке */
-  .search-area { flex: 1; max-width: 440px; min-width: 260px; }
-  .search-box { display: flex; gap: 6px; }
+  .search-area { flex: 1; max-width: 460px; min-width: 260px; position: relative; }
+  .search-box { display: flex; gap: 6px; position: relative; }
   .input-field {
     width: 100%;
     padding: 8px 12px;
@@ -110,6 +109,13 @@
   }
   .input-field:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 3px rgba(27, 75, 130, 0.12); }
   .input-field.input-error { border-color: var(--error); background: var(--error-bg); }
+  .search-inline-hint {
+    font-size: 12px;
+    color: var(--error);
+    margin-top: 4px;
+    display: none;
+  }
+  .search-inline-hint.visible { display: block; }
   .search-tags { margin-top: 5px; font-size: 12px; color: var(--text-muted); display: flex; gap: 8px; flex-wrap: wrap; }
   .tag-link { color: var(--primary); cursor: pointer; text-decoration: underline; background: none; border: none; font-size: 12px; }
   .tag-link:hover { color: var(--primary-hover); }
@@ -206,6 +212,25 @@
     font-weight: 600;
     margin-bottom: 16px;
   }
+
+  /* Всплывающее уведомление (Toast) вместо системного alert */
+  .toast-notice {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    background: #0f172a;
+    color: #fff;
+    padding: 12px 18px;
+    border-radius: 8px;
+    box-shadow: 0 8px 20px rgba(15, 23, 42, 0.22);
+    font-size: 14px;
+    display: none;
+    align-items: center;
+    gap: 10px;
+    z-index: 2000;
+    border-left: 4px solid #22c55e;
+  }
+  .toast-notice.visible { display: flex; }
 
   /* Сетки и карточки */
   .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; margin-bottom: 24px; }
@@ -324,6 +349,10 @@
 </head>
 <body>
 
+<div class="toast-notice" id="toastNotice">
+  <span id="toastText">Файл готов к сохранению</span>
+</div>
+
 <div class="site-wrapper">
   <!-- ГЛОБАЛЬНАЯ ШАПКА -->
   <header class="site-header">
@@ -338,9 +367,10 @@
     <!-- ПОИСК -->
     <div class="search-area">
       <div class="search-box">
-        <input type="text" id="globalSearchInput" class="input-field" placeholder="Поиск по документам, меню, вакансиям..." onkeydown="if(event.key==='Enter') executeSearch()">
+        <input type="text" id="globalSearchInput" class="input-field" placeholder="Поиск по документам, меню, вакансиям..." oninput="clearSearchError()" onkeydown="if(event.key==='Enter') executeSearch()">
         <button class="btn btn-primary" onclick="executeSearch()">Найти</button>
       </div>
+      <div class="search-inline-hint" id="searchInlineHint">Введите ключевое слово (например: меню, 1 класс или вакансии).</div>
       <div class="search-tags">
         <span>Популярное:</span>
         <button class="tag-link" onclick="quickSearch('меню')">#меню</button>
@@ -663,7 +693,7 @@
     <section class="page-view" id="view-WF-08">
       <div class="breadcrumbs"><span class="crumb-link" onclick="navigate('WF-01')">Главная</span> / <span>Документы и меню</span></div>
       <h1>Документы и ежедневное меню</h1>
-      <span class="badge-date">Актуально на: 19.11.2026</span>
+      <span class="badge-date" id="docsActualBadge">Актуально на: 19.11.2026</span>
 
       <div class="tabs-bar">
         <button class="tab-btn active" id="docTabMenu" onclick="switchDocTab('menu')">Ежедневное меню столовой</button>
@@ -673,7 +703,8 @@
 
       <div style="margin-bottom:14px; display:flex; gap:10px; align-items:center; flex-wrap:wrap;">
         <label style="font-weight:600; font-size:14px;">Фильтр по дате:</label>
-        <input type="date" class="input-field" style="width:auto;" value="2026-11-19" onchange="alert('Таблица отфильтрована по выбранной дате: ' + this.value)">
+        <input type="date" id="docDateFilter" class="input-field" style="width:auto;" value="2026-11-19" onchange="applyDocDateFilter(this.value)">
+        <span id="docFilterStatus" style="font-size:13px; color:var(--accent); font-weight:500;"></span>
       </div>
 
       <div id="docMenuBlock">
@@ -683,14 +714,14 @@
           </thead>
           <tbody>
             <tr>
-              <td><strong>Ежедневное меню горячего питания (1–4 классы) на 19.11.2026</strong></td>
-              <td>19.11.2026</td>
+              <td><strong>Ежедневное меню горячего питания (1–4 классы)</strong></td>
+              <td class="menu-date-cell">19.11.2026</td>
               <td>XLSX • 48 КБ</td>
               <td><button class="btn btn-primary btn-sm" onclick="simulateDownload('menu_1_4_19_11_2026.xlsx')">Скачать XLSX</button></td>
             </tr>
             <tr>
-              <td><strong>Ежедневное меню горячего питания (5–11 классы) на 19.11.2026</strong></td>
-              <td>19.11.2026</td>
+              <td><strong>Ежедневное меню горячего питания (5–11 классы)</strong></td>
+              <td class="menu-date-cell">19.11.2026</td>
               <td>XLSX • 52 КБ</td>
               <td><button class="btn btn-primary btn-sm" onclick="simulateDownload('menu_5_11_19_11_2026.xlsx')">Скачать XLSX</button></td>
             </tr>
@@ -789,7 +820,10 @@
               <div class="error-hint" id="errMsg">Текст обращения не может быть пустым.</div>
             </div>
 
-            <button class="btn btn-primary" onclick="submitContactForm()">Отправить обращение</button>
+            <div style="display:flex; gap:10px; flex-wrap:wrap;">
+              <button class="btn btn-primary" onclick="submitContactForm()">Отправить обращение</button>
+              <button class="btn btn-ghost" onclick="resetContactForm()">Очистить поля</button>
+            </div>
           </div>
         </div>
       </div>
@@ -839,25 +873,7 @@
         <div class="skel-line" style="width:52%;"></div>
       </div>
 
-      <div id="searchResultsList">
-        <div class="card" style="margin-bottom:12px;">
-          <div>
-            <div class="card-meta">Раздел: Документы и меню • Дата: 19.11.2026</div>
-            <div class="card-title">[XLSX] Ежедневное меню горячего питания (1–4 классы)</div>
-            <div class="card-desc">Утвержденный рацион питания учащихся начальной школы.</div>
-          </div>
-          <div><button class="btn btn-primary btn-sm" onclick="openDocsTab('menu')">Перейти к скачиванию →</button></div>
-        </div>
-
-        <div class="card">
-          <div>
-            <div class="card-meta">Раздел: Новости и события • Дата: 09.11.2026</div>
-            <div class="card-title">Обновление осеннего 10-дневного меню</div>
-            <div class="card-desc">Информация об обновлении меню в разделе документов.</div>
-          </div>
-          <div><button class="btn btn-secondary btn-sm" onclick="navigate('WF-06')">Открыть в новостях →</button></div>
-        </div>
-      </div>
+      <div id="searchResultsList"></div>
     </section>
 
     <!-- WF-12: ПУСТОЙ РЕЗУЛЬТАТ ПОИСКА -->
@@ -903,12 +919,68 @@
   </main>
 
   <footer class="site-footer">
-    <div>© 2026 Учебный прототип редизайна сайта МОУ «Средняя школа № 98» (ЛР № 6, ВолгГТУ).</div>
+    <div>© 2026 Учебный прототип редизайна сайта МОУ «Средняя школа № 98» (ЛР № 7, ВолгГТУ).</div>
     <div>Телефон приемной: +7 (8442) 00-00-01 • Email: school98@volgadmin.ru</div>
   </footer>
 </div>
 
 <script>
+  const searchIndex = [
+    {
+      keywords: ['меню', 'питание', 'столовая', 'еда'],
+      section: 'Документы и меню',
+      date: '19.11.2026',
+      title: '[XLSX] Ежедневное меню горячего питания (1–4 и 5–11 классы)',
+      desc: 'Утвержденный рацион горячего питания учащихся школы на текущую неделю.',
+      actionLabel: 'Перейти к скачиванию →',
+      action: () => openDocsTab('menu')
+    },
+    {
+      keywords: ['1 класс', 'прием', 'зачисление', 'заявление', 'школа'],
+      section: 'Прием в школу',
+      date: '19.11.2026',
+      title: 'Правила приема в 1–11 классы и форма заявления (2026)',
+      desc: 'Пошаговый порядок подачи документов, проверка мест и бланк заявления PDF.',
+      actionLabel: 'Перейти в раздел приема →',
+      action: () => navigate('WF-03')
+    },
+    {
+      keywords: ['вакансии', 'работа', 'учитель', 'места', 'резюме'],
+      section: 'Вакансии и места',
+      date: '19.11.2026',
+      title: 'Открытые педагогические вакансии и свободные места в классах',
+      desc: 'Учитель математики и информатики, учитель начальных классов, педагог-психолог.',
+      actionLabel: 'Смотреть вакансии →',
+      action: () => navigate('WF-04')
+    },
+    {
+      keywords: ['лагерь', 'лето', 'солнышко', 'смена'],
+      section: 'Летний лагерь',
+      date: '15.11.2026',
+      title: 'Пришкольный оздоровительный лагерь «Солнышко»',
+      desc: 'График смен на сезон 2026–2027, перечень медицинских справок и бланк заявления.',
+      actionLabel: 'Открыть раздел лагеря →',
+      action: () => navigate('WF-05')
+    },
+    {
+      keywords: ['приказ', 'график', 'устав', 'документы'],
+      section: 'Документы и меню',
+      date: '01.09.2026',
+      title: '[PDF] Календарный учебный график на 2026–2027 учебный год',
+      desc: 'Утвержденный приказом № 112 график четвертей, каникул и аттестации.',
+      actionLabel: 'Открыть в архиве →',
+      action: () => openDocsTab('orders')
+    }
+  ];
+
+  function showToast(msg) {
+    const toast = document.getElementById('toastNotice');
+    document.getElementById('toastText').textContent = msg;
+    toast.classList.add('visible');
+    clearTimeout(window._toastTimer);
+    window._toastTimer = setTimeout(() => toast.classList.remove('visible'), 3200);
+  }
+
   function navigate(pageId, showLoader = false) {
     document.querySelectorAll('.page-view').forEach(el => el.classList.remove('active-view'));
     const target = document.getElementById('view-' + pageId);
@@ -922,7 +994,7 @@
       const skel = document.getElementById('searchSkeleton');
       if (showLoader) {
         skel.classList.add('visible');
-        setTimeout(() => skel.classList.remove('visible'), 600);
+        setTimeout(() => skel.classList.remove('visible'), 500);
       } else {
         skel.classList.remove('visible');
       }
@@ -930,21 +1002,52 @@
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
+  function clearSearchError() {
+    document.getElementById('globalSearchInput').classList.remove('input-error');
+    document.getElementById('searchInlineHint').classList.remove('visible');
+  }
+
   function executeSearch() {
-    const raw = document.getElementById('globalSearchInput').value.trim();
+    const input = document.getElementById('globalSearchInput');
+    const raw = input.value.trim();
     if (!raw) {
-      alert('Введите поисковый запрос (например: меню, вакансии или 1 класс).');
-      document.getElementById('globalSearchInput').focus();
+      input.classList.add('input-error');
+      document.getElementById('searchInlineHint').classList.add('visible');
+      input.focus();
       return;
     }
+    clearSearchError();
     const q = raw.toLowerCase();
-    if (q.includes('миню') || q.includes('пуст') || q.includes('абракадабра')) {
+    const matches = searchIndex.filter(item =>
+      item.keywords.some(kw => q.includes(kw) || kw.includes(q)) ||
+      item.title.toLowerCase().includes(q)
+    );
+
+    if (matches.length === 0) {
       document.getElementById('emptyQueryDisplay').textContent = raw;
       navigate('WF-12');
-    } else {
-      document.getElementById('searchQueryDisplay').textContent = raw;
-      navigate('WF-11', true);
+      return;
     }
+
+    document.getElementById('searchQueryDisplay').textContent = raw;
+    const container = document.getElementById('searchResultsList');
+    container.innerHTML = '';
+    matches.forEach((item, idx) => {
+      const card = document.createElement('div');
+      card.className = 'card';
+      card.style.marginBottom = '12px';
+      card.innerHTML = `
+        <div>
+          <div class="card-meta">Раздел: ${item.section} • Дата: ${item.date}</div>
+          <div class="card-title">${item.title}</div>
+          <div class="card-desc">${item.desc}</div>
+        </div>
+        <div><button class="btn btn-primary btn-sm" id="srchBtn_${idx}">${item.actionLabel}</button></div>
+      `;
+      container.appendChild(card);
+      document.getElementById('srchBtn_' + idx).onclick = item.action;
+    });
+    navigate('WF-11', true);
   }
 
   function quickSearch(query) {
@@ -965,6 +1068,14 @@
     document.getElementById('docTabMenu').classList.toggle('active', tab === 'menu');
     document.getElementById('docTabForms').classList.toggle('active', tab === 'forms');
     document.getElementById('docTabOrders').classList.toggle('active', tab === 'orders');
+  }
+
+  function applyDocDateFilter(isoDate) {
+    if (!isoDate) return;
+    const parts = isoDate.split('-');
+    const ruDate = parts[2] + '.' + parts[1] + '.' + parts[0];
+    document.querySelectorAll('.menu-date-cell').forEach(td => td.textContent = ruDate);
+    document.getElementById('docFilterStatus').textContent = 'Показаны документы за ' + ruDate;
   }
 
   function openVacancyTab(tab) {
@@ -990,6 +1101,15 @@
     document.getElementById('formErrorBanner').style.display = 'none';
     ['contactName', 'contactEmail', 'contactMsg'].forEach(id => document.getElementById(id).classList.remove('input-error'));
     ['errName', 'errEmail', 'errMsg'].forEach(id => document.getElementById(id).classList.remove('visible'));
+  }
+
+  function resetContactForm() {
+    clearFormErrors();
+    document.getElementById('contactTopic').value = 'general';
+    document.getElementById('contactName').value = '';
+    document.getElementById('contactEmail').value = '';
+    document.getElementById('contactMsg').value = '';
+    showToast('Поля формы очищены');
   }
 
   function submitContactForm() {
@@ -1064,7 +1184,7 @@
   }
 
   function simulateDownload(filename) {
-    alert('Файл скачивается: ' + filename);
+    showToast('Скачивание файла: ' + filename);
   }
 </script>
 </body>
