@@ -3,7 +3,6 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Официальный сайт МОУ «Средняя школа № 98» г. Волгограда: прием в школу, документы, меню столовой, вакансии, новости и контакты.">
 <title>МОУ «Средняя школа № 98» г. Волгограда — Официальный сайт</title>
 <style>
   :root {
@@ -51,6 +50,8 @@
   }
 
   .site-wrapper {
+    max-width: 1200px;
+    margin: 0 auto;
     background: var(--bg-card);
     min-height: 100vh;
     box-shadow: 0 0 24px rgba(0,0,0,0.04);
@@ -181,7 +182,7 @@
     gap: 6px;
     align-items: center;
   }
-  .crumb-link { color: var(--primary); cursor: pointer; text-decoration: underline; background: none; border: none; padding: 0; font: inherit; }
+  .crumb-link { color: var(--primary); cursor: pointer; text-decoration: underline; }
 
   h1 { font-size: 24px; color: var(--text-main); margin-bottom: 8px; }
   h2 { font-size: 18px; color: var(--text-main); margin: 20px 0 12px; }
@@ -286,31 +287,6 @@
   .data-table th, .data-table td { border: 1px solid var(--border); padding: 11px 14px; text-align: left; }
   .data-table th { background: #f8fafc; font-weight: 600; color: var(--text-main); }
   .data-table tr:hover td { background: #f8fafc; }
-  .table-scroll { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; margin-bottom: 20px; }
-  .table-scroll .data-table { margin-bottom: 0; min-width: 640px; }
-
-  /* Доступность: заметный фокус для интерактивных элементов */
-  .btn:focus-visible, .nav-item:focus-visible, .tab-btn:focus-visible,
-  .side-item:focus-visible, .crumb-link:focus-visible, .tag-link:focus-visible,
-  .brand:focus-visible, .input-field:focus-visible {
-    outline: 3px solid #fbbf24;
-    outline-offset: 2px;
-  }
-
-  /* Ссылка «перейти к содержимому» для клавиатуры и скринридеров */
-  .skip-link {
-    position: absolute;
-    left: 8px;
-    top: -60px;
-    z-index: 3000;
-    background: var(--primary);
-    color: #fff;
-    padding: 10px 16px;
-    border-radius: 6px;
-    text-decoration: none;
-    transition: top 0.15s;
-  }
-  .skip-link:focus { top: 8px; }
 
   /* Боковое меню */
   .sidebar-layout { display: grid; grid-template-columns: 260px 1fr; gap: 24px; }
@@ -373,16 +349,14 @@
 </head>
 <body>
 
-<a class="skip-link" href="#mainContent">Перейти к содержимому</a>
-
-<div class="toast-notice" id="toastNotice" role="status" aria-live="polite">
+<div class="toast-notice" id="toastNotice">
   <span id="toastText">Файл готов к сохранению</span>
 </div>
 
 <div class="site-wrapper">
   <!-- ГЛОБАЛЬНАЯ ШАПКА -->
   <header class="site-header">
-    <a class="brand" href="#" onclick="event.preventDefault(); navigate('WF-01')">
+    <a class="brand" onclick="navigate('WF-01')">
       <div class="brand-logo">98</div>
       <div>
         <div class="brand-title">МОУ «Средняя школа № 98»</div>
@@ -393,38 +367,38 @@
     <!-- ПОИСК -->
     <div class="search-area">
       <div class="search-box">
-        <input type="search" id="globalSearchInput" class="input-field" placeholder="Поиск по документам, меню, вакансиям..." aria-label="Поиск по сайту" oninput="clearSearchError()" onkeydown="if(event.key==='Enter') executeSearch()">
-        <button type="button" class="btn btn-primary" onclick="executeSearch()">Найти</button>
+        <input type="text" id="globalSearchInput" class="input-field" placeholder="Поиск по документам, меню, вакансиям..." oninput="clearSearchError()" onkeydown="if(event.key==='Enter') executeSearch()">
+        <button class="btn btn-primary" onclick="executeSearch()">Найти</button>
       </div>
       <div class="search-inline-hint" id="searchInlineHint">Введите ключевое слово (например: меню, 1 класс или вакансии).</div>
       <div class="search-tags">
         <span>Популярное:</span>
-        <button type="button" class="tag-link" onclick="quickSearch('меню')">#меню</button>
-        <button type="button" class="tag-link" onclick="quickSearch('1 класс')">#1класс</button>
-        <button type="button" class="tag-link" onclick="quickSearch('вакансии')">#вакансии</button>
+        <button class="tag-link" onclick="quickSearch('меню')">#меню</button>
+        <button class="tag-link" onclick="quickSearch('1 класс')">#1класс</button>
+        <button class="tag-link" onclick="quickSearch('вакансии')">#вакансии</button>
       </div>
     </div>
 
     <div class="header-actions">
-      <button type="button" class="btn btn-ghost btn-sm" id="contrastToggle" aria-pressed="false" onclick="toggleContrast()">👁 Слабовидящим</button>
-      <button type="button" class="btn btn-secondary btn-sm" onclick="navigate('WF-10')" title="Только для педагогов и администрации">Кабинет сотрудника</button>
+      <button class="btn btn-ghost btn-sm" onclick="document.body.classList.toggle('high-contrast')">👁 Слабовидящим</button>
+      <button class="btn btn-secondary btn-sm" onclick="navigate('WF-10')" title="Только для педагогов и администрации">Кабинет сотрудника</button>
     </div>
   </header>
 
   <!-- ГЛОБАЛЬНОЕ МЕНЮ -->
   <nav class="main-nav" id="mainNav">
-    <button type="button" class="nav-item active" data-target="WF-01" onclick="navigate('WF-01')">Главная</button>
-    <button type="button" class="nav-item" data-target="WF-02" onclick="navigate('WF-02')">Сведения об ОО</button>
-    <button type="button" class="nav-item" data-target="WF-03" onclick="navigate('WF-03')">Прием в школу</button>
-    <button type="button" class="nav-item" data-target="WF-04" onclick="navigate('WF-04')">Вакансии и места</button>
-    <button type="button" class="nav-item" data-target="WF-05" onclick="navigate('WF-05')">Летний лагерь</button>
-    <button type="button" class="nav-item" data-target="WF-06" onclick="navigate('WF-06')">Новости и события</button>
-    <button type="button" class="nav-item" data-target="WF-08" onclick="navigate('WF-08')">Документы и меню</button>
-    <button type="button" class="nav-item" data-target="WF-09" onclick="navigate('WF-09')">Контакты</button>
+    <button class="nav-item active" data-target="WF-01" onclick="navigate('WF-01')">Главная</button>
+    <button class="nav-item" data-target="WF-02" onclick="navigate('WF-02')">Сведения об ОО</button>
+    <button class="nav-item" data-target="WF-03" onclick="navigate('WF-03')">Прием в школу</button>
+    <button class="nav-item" data-target="WF-04" onclick="navigate('WF-04')">Вакансии и места</button>
+    <button class="nav-item" data-target="WF-05" onclick="navigate('WF-05')">Летний лагерь</button>
+    <button class="nav-item" data-target="WF-06" onclick="navigate('WF-06')">Новости и события</button>
+    <button class="nav-item" data-target="WF-08" onclick="navigate('WF-08')">Документы и меню</button>
+    <button class="nav-item" data-target="WF-09" onclick="navigate('WF-09')">Контакты</button>
   </nav>
 
   <!-- РАБОЧАЯ ОБЛАСТЬ ЭКРАНОВ -->
-  <main class="main-content" id="mainContent">
+  <main class="main-content">
 
     <!-- WF-01: ГЛАВНАЯ СТРАНИЦА -->
     <section class="page-view active-view" id="view-WF-01">
@@ -440,7 +414,7 @@
             <div class="card-title">Прием в школу (1–11 кл.)</div>
             <div class="card-desc">Сроки подачи документов, закрепленная территория и бланки заявлений.</div>
           </div>
-          <button type="button" class="btn btn-primary btn-sm" onclick="navigate('WF-03')">Правила приема →</button>
+          <button class="btn btn-primary btn-sm" onclick="navigate('WF-03')">Правила приема →</button>
         </div>
 
         <div class="card">
@@ -449,7 +423,7 @@
             <div class="card-title">Ежедневное меню столовой</div>
             <div class="card-desc">Актуальный рацион горячего питания для 1–4 и 5–11 классов по датам.</div>
           </div>
-          <button type="button" class="btn btn-primary btn-sm" onclick="openDocsTab('menu')">Открыть меню →</button>
+          <button class="btn btn-primary btn-sm" onclick="openDocsTab('menu')">Открыть меню →</button>
         </div>
 
         <div class="card">
@@ -458,7 +432,7 @@
             <div class="card-title">Вакансии и свободные места</div>
             <div class="card-desc">Открытые педагогические ставки и наличие мест для перевода учеников.</div>
           </div>
-          <button type="button" class="btn btn-primary btn-sm" onclick="navigate('WF-04')">Смотреть вакансии →</button>
+          <button class="btn btn-primary btn-sm" onclick="navigate('WF-04')">Смотреть вакансии →</button>
         </div>
 
         <div class="card">
@@ -467,7 +441,7 @@
             <div class="card-title">Рабочие приказы и бланки</div>
             <div class="card-desc">Локальные акты, графики аттестации и методические документы.</div>
           </div>
-          <button type="button" class="btn btn-secondary btn-sm" onclick="openDocsTab('orders')">Перейти в архив →</button>
+          <button class="btn btn-secondary btn-sm" onclick="openDocsTab('orders')">Перейти в архив →</button>
         </div>
       </div>
 
@@ -480,7 +454,7 @@
             <div class="card-title">Итоги муниципального этапа ВсОШ</div>
             <div class="card-desc">Ученики 9–11 классов заняли 4 призовых места по программированию и математике.</div>
           </div>
-          <button type="button" class="btn btn-ghost btn-sm" onclick="openNewsDetail('Итоги муниципального этапа ВсОШ', '14.11.2026', 'События')">Читать далее →</button>
+          <button class="btn btn-ghost btn-sm" onclick="openNewsDetail('Итоги муниципального этапа ВсОШ', '14.11.2026', 'События')">Читать далее →</button>
         </div>
 
         <div class="card">
@@ -490,7 +464,7 @@
             <div class="card-title">График родительских собраний в ноябре</div>
             <div class="card-desc">Расписание встреч с классными руководителями и администрацией по параллелям.</div>
           </div>
-          <button type="button" class="btn btn-ghost btn-sm" onclick="openNewsDetail('График родительских собраний в ноябре', '11.11.2026', 'Объявления')">Читать далее →</button>
+          <button class="btn btn-ghost btn-sm" onclick="openNewsDetail('График родительских собраний в ноябре', '11.11.2026', 'Объявления')">Читать далее →</button>
         </div>
 
         <div class="card">
@@ -500,23 +474,23 @@
             <div class="card-title">Обновление осеннего 10-дневного меню</div>
             <div class="card-desc">В раздел «Документы и меню» загружены утвержденные таблицы рациона на текущую неделю.</div>
           </div>
-          <button type="button" class="btn btn-ghost btn-sm" onclick="openNewsDetail('Обновление осеннего 10-дневного меню', '09.11.2026', 'Питание')">Читать далее →</button>
+          <button class="btn btn-ghost btn-sm" onclick="openNewsDetail('Обновление осеннего 10-дневного меню', '09.11.2026', 'Питание')">Читать далее →</button>
         </div>
       </div>
     </section>
 
     <!-- WF-02: СВЕДЕНИЯ ОБ ОО -->
     <section class="page-view" id="view-WF-02">
-      <div class="breadcrumbs"><button type="button" class="crumb-link" onclick="navigate('WF-01')">Главная</button> / <span>Сведения об образовательной организации</span></div>
+      <div class="breadcrumbs"><span class="crumb-link" onclick="navigate('WF-01')">Главная</span> / <span>Сведения об образовательной организации</span></div>
       <h1>Сведения об образовательной организации</h1>
       <p class="lead-text">Обязательный раздел в соответствии со ст. 29 Федерального закона «Об образовании в РФ».</p>
 
       <div class="sidebar-layout">
         <div class="side-menu">
-          <button type="button" class="side-item active" onclick="selectSideSection(this, 'Основные сведения', 'Полное наименование: Муниципальное общеобразовательное учреждение «Средняя школа № 98 Краснооктябрьского района Волгограда». Дата создания: 1968 год. Режим работы: Пн–Сб с 08:00 до 19:00.')">1. Основные сведения</button>
-          <button type="button" class="side-item" onclick="selectSideSection(this, 'Структура и органы управления', 'Управление осуществляется директором школы (Иванова Е.П.), Педагогическим советом и Управляющим советом родителей.')">2. Структура и органы управления</button>
-          <button type="button" class="side-item" onclick="selectSideSection(this, 'Документы (Устав, лицензия)', 'Устав МОУ СШ № 98 (PDF, 2.4 МБ), Лицензия на образовательную деятельность № 1452, Свидетельство о госаккредитации.')">3. Документы</button>
-          <button type="button" class="side-item" onclick="selectSideSection(this, 'Руководство и педсостав', 'В школе работают 48 педагогов, из них 26 имеют высшую квалификационную категорию.')">4. Руководство и педсостав</button>
+          <button class="side-item active" onclick="selectSideSection(this, 'Основные сведения', 'Полное наименование: Муниципальное общеобразовательное учреждение «Средняя школа № 98 Краснооктябрьского района Волгограда». Дата создания: 1968 год. Режим работы: Пн–Сб с 08:00 до 19:00.')">1. Основные сведения</button>
+          <button class="side-item" onclick="selectSideSection(this, 'Структура и органы управления', 'Управление осуществляется директором школы (Иванова Е.П.), Педагогическим советом и Управляющим советом родителей.')">2. Структура и органы управления</button>
+          <button class="side-item" onclick="selectSideSection(this, 'Документы (Устав, лицензия)', 'Устав МОУ СШ № 98 (PDF, 2.4 МБ), Лицензия на образовательную деятельность № 1452, Свидетельство о госаккредитации.')">3. Документы</button>
+          <button class="side-item" onclick="selectSideSection(this, 'Руководство и педсостав', 'В школе работают 48 педагогов, из них 26 имеют высшую квалификационную категорию.')">4. Руководство и педсостав</button>
         </div>
         <div class="card">
           <div>
@@ -525,7 +499,7 @@
             <p id="ooSubText">Полное наименование: Муниципальное общеобразовательное учреждение «Средняя школа № 98 Краснооктябрьского района Волгограда». Дата создания: 1968 год. Режим работы: Пн–Сб с 08:00 до 19:00.</p>
           </div>
           <div style="margin-top:16px;">
-            <button type="button" class="btn btn-secondary btn-sm" onclick="navigate('WF-08')">Перейти ко всем документам →</button>
+            <button class="btn btn-secondary btn-sm" onclick="navigate('WF-08')">Перейти ко всем документам →</button>
           </div>
         </div>
       </div>
@@ -533,7 +507,7 @@
 
     <!-- WF-03: ПРИЕМ В ШКОЛУ -->
     <section class="page-view" id="view-WF-03">
-      <div class="breadcrumbs"><button type="button" class="crumb-link" onclick="navigate('WF-01')">Главная</button> / <span>Прием в школу</span></div>
+      <div class="breadcrumbs"><span class="crumb-link" onclick="navigate('WF-01')">Главная</span> / <span>Прием в школу</span></div>
       <h1>Прием и перевод обучающихся</h1>
       <span class="badge-date">Актуально на: 19.11.2026</span>
 
@@ -544,7 +518,7 @@
             <div class="card-title">Проверка свободных мест</div>
             <div class="card-desc">Убедитесь в наличии вакантных мест в нужной параллели классов перед подачей заявления.</div>
           </div>
-          <button type="button" class="btn btn-secondary btn-sm" onclick="openVacancyTab('seats')">Проверить места в классах →</button>
+          <button class="btn btn-secondary btn-sm" onclick="openVacancyTab('seats')">Проверить места в классах →</button>
         </div>
         <div class="card">
           <div>
@@ -552,7 +526,7 @@
             <div class="card-title">Подготовка пакета документов</div>
             <div class="card-desc">Паспорт родителя, свидетельство о рождении ребенка, справка о регистрации по месту жительства.</div>
           </div>
-          <button type="button" class="btn btn-primary btn-sm" onclick="openDocsTab('forms')">Скачать бланк заявления →</button>
+          <button class="btn btn-primary btn-sm" onclick="openDocsTab('forms')">Скачать бланк заявления →</button>
         </div>
         <div class="card">
           <div>
@@ -560,24 +534,24 @@
             <div class="card-title">Подача заявления</div>
             <div class="card-desc">Лично в приемной директора (каб. 104, Вт/Чт 14:00–17:00) или через портал Госуслуг.</div>
           </div>
-          <button type="button" class="btn btn-ghost btn-sm" onclick="navigate('WF-09')">Записаться на прием →</button>
+          <button class="btn btn-ghost btn-sm" onclick="navigate('WF-09')">Записаться на прием →</button>
         </div>
       </div>
     </section>
 
     <!-- WF-04: ВАКАНСИИ И СВОБОДНЫЕ МЕСТА -->
     <section class="page-view" id="view-WF-04">
-      <div class="breadcrumbs"><button type="button" class="crumb-link" onclick="navigate('WF-01')">Главная</button> / <span>Вакансии и свободные места</span></div>
+      <div class="breadcrumbs"><span class="crumb-link" onclick="navigate('WF-01')">Главная</span> / <span>Вакансии и свободные места</span></div>
       <h1>Вакансии и свободные места</h1>
       <span class="badge-date">Актуально на: 19.11.2026 (обновляется еженедельно)</span>
 
       <div class="tabs-bar">
-        <button type="button" class="tab-btn active" id="tabVacTeachers" onclick="switchVacTab('teachers')">Вакансии для педагогов (3)</button>
-        <button type="button" class="tab-btn" id="tabVacSeats" onclick="switchVacTab('seats')">Свободные места в классах</button>
+        <button class="tab-btn active" id="tabVacTeachers" onclick="switchVacTab('teachers')">Вакансии для педагогов (3)</button>
+        <button class="tab-btn" id="tabVacSeats" onclick="switchVacTab('seats')">Свободные места в классах</button>
       </div>
 
       <div id="vacTeachersBlock">
-        <div class="table-scroll"><table class="data-table">
+        <table class="data-table">
           <thead>
             <tr>
               <th>Должность</th>
@@ -591,26 +565,26 @@
               <td><strong>Учитель математики и информатики</strong></td>
               <td>24 часа в неделю (5–9 классы)</td>
               <td>Высшее педагогическое образование, справка об отсутствии судимости</td>
-              <td><button type="button" class="btn btn-primary btn-sm" onclick="applyForVacancy('Учитель математики и информатики')">Отправить резюме →</button></td>
+              <td><button class="btn btn-primary btn-sm" onclick="applyForVacancy('Учитель математики и информатики')">Отправить резюме →</button></td>
             </tr>
             <tr>
               <td><strong>Учитель начальных классов</strong></td>
               <td>1 ставка (3 класс)</td>
               <td>Высшее или среднее профессиональное образование</td>
-              <td><button type="button" class="btn btn-primary btn-sm" onclick="applyForVacancy('Учитель начальных классов')">Отправить резюме →</button></td>
+              <td><button class="btn btn-primary btn-sm" onclick="applyForVacancy('Учитель начальных классов')">Отправить резюме →</button></td>
             </tr>
             <tr>
               <td><strong>Педагог-психолог</strong></td>
               <td>0,5 ставки</td>
               <td>Профильное образование</td>
-              <td><button type="button" class="btn btn-primary btn-sm" onclick="applyForVacancy('Педагог-психолог')">Отправить резюме →</button></td>
+              <td><button class="btn btn-primary btn-sm" onclick="applyForVacancy('Педагог-психолог')">Отправить резюме →</button></td>
             </tr>
           </tbody>
-        </table></div>
+        </table>
       </div>
 
       <div id="vacSeatsBlock" style="display:none;">
-        <div class="table-scroll"><table class="data-table">
+        <table class="data-table">
           <thead>
             <tr>
               <th>Параллель</th>
@@ -625,13 +599,13 @@
             <tr><td>8 классы (2 класса)</td><td>50</td><td>47</td><td><strong>3 места</strong></td></tr>
             <tr><td>10 класс (профильный)</td><td>25</td><td>22</td><td><strong>3 места</strong></td></tr>
           </tbody>
-        </table></div>
+        </table>
       </div>
     </section>
 
     <!-- WF-05: ЛЕТНИЙ ЛАГЕРЬ -->
     <section class="page-view" id="view-WF-05">
-      <div class="breadcrumbs"><button type="button" class="crumb-link" onclick="navigate('WF-01')">Главная</button> / <span>Летний лагерь</span></div>
+      <div class="breadcrumbs"><span class="crumb-link" onclick="navigate('WF-01')">Главная</span> / <span>Летний лагерь</span></div>
       <h1>Пришкольный оздоровительный лагерь «Солнышко»</h1>
       <span class="badge-date">Сезон 2026–2027 • Прием заявок открыт</span>
       <div class="grid-2">
@@ -640,27 +614,27 @@
             <div class="card-title">График смен и режим работы</div>
             <p class="card-desc">1 смена: 01.06.2027 – 21.06.2027 (21 календарный день). Режим пребывания детей: с 08:30 до 14:30 с двухразовым горячим питанием.</p>
           </div>
-          <button type="button" class="btn btn-primary btn-sm" onclick="openDocsTab('forms')">Скачать заявление в лагерь →</button>
+          <button class="btn btn-primary btn-sm" onclick="openDocsTab('forms')">Скачать заявление в лагерь →</button>
         </div>
         <div class="card">
           <div>
             <div class="card-title">Необходимые документы</div>
             <p class="card-desc">Заявление родителя, копия свидетельства о рождении, медицинская справка формы 079/у, копия полиса ОМС.</p>
           </div>
-          <button type="button" class="btn btn-secondary btn-sm" onclick="navigate('WF-09')">Задать вопрос начальнику лагеря</button>
+          <button class="btn btn-secondary btn-sm" onclick="navigate('WF-09')">Задать вопрос начальнику лагеря</button>
         </div>
       </div>
     </section>
 
     <!-- WF-06: НОВОСТИ И СОБЫТИЯ -->
     <section class="page-view" id="view-WF-06">
-      <div class="breadcrumbs"><button type="button" class="crumb-link" onclick="navigate('WF-01')">Главная</button> / <span>Новости и события</span></div>
+      <div class="breadcrumbs"><span class="crumb-link" onclick="navigate('WF-01')">Главная</span> / <span>Новости и события</span></div>
       <h1>Новости и события школы</h1>
 
       <div class="tabs-bar">
-        <button type="button" class="tab-btn active" onclick="filterNews(this, 'all')">Все публикации (3)</button>
-        <button type="button" class="tab-btn" onclick="filterNews(this, 'events')">События</button>
-        <button type="button" class="tab-btn" onclick="filterNews(this, 'ads')">Объявления</button>
+        <button class="tab-btn active" onclick="filterNews(this, 'all')">Все публикации (3)</button>
+        <button class="tab-btn" onclick="filterNews(this, 'events')">События</button>
+        <button class="tab-btn" onclick="filterNews(this, 'ads')">Объявления</button>
       </div>
 
       <div class="grid-3" id="newsGrid">
@@ -671,7 +645,7 @@
             <div class="card-title">Итоги муниципального этапа ВсОШ</div>
             <div class="card-desc">Ученики 9–11 классов заняли 4 призовых места по информатике и математике.</div>
           </div>
-          <button type="button" class="btn btn-primary btn-sm" onclick="openNewsDetail('Итоги муниципального этапа ВсОШ', '14.11.2026', 'События')">Открыть статью →</button>
+          <button class="btn btn-primary btn-sm" onclick="openNewsDetail('Итоги муниципального этапа ВсОШ', '14.11.2026', 'События')">Открыть статью →</button>
         </div>
         <div class="card news-card" data-cat="ads">
           <div>
@@ -680,7 +654,7 @@
             <div class="card-title">График родительских собраний в ноябре</div>
             <div class="card-desc">Встречи пройдут в очном формате в учебных кабинетах согласно расписанию.</div>
           </div>
-          <button type="button" class="btn btn-primary btn-sm" onclick="openNewsDetail('График родительских собраний в ноябре', '11.11.2026', 'Объявления')">Открыть статью →</button>
+          <button class="btn btn-primary btn-sm" onclick="openNewsDetail('График родительских собраний в ноябре', '11.11.2026', 'Объявления')">Открыть статью →</button>
         </div>
         <div class="card news-card" data-cat="ads">
           <div>
@@ -689,7 +663,7 @@
             <div class="card-title">Обновление осеннего 10-дневного меню</div>
             <div class="card-desc">Опубликованы технологические карты и ежедневное меню в формате XLSX.</div>
           </div>
-          <button type="button" class="btn btn-primary btn-sm" onclick="openNewsDetail('Обновление осеннего 10-дневного меню', '09.11.2026', 'Объявления')">Открыть статью →</button>
+          <button class="btn btn-primary btn-sm" onclick="openNewsDetail('Обновление осеннего 10-дневного меню', '09.11.2026', 'Объявления')">Открыть статью →</button>
         </div>
       </div>
     </section>
@@ -697,8 +671,8 @@
     <!-- WF-07: СТРАНИЦА ОТДЕЛЬНОЙ НОВОСТИ -->
     <section class="page-view" id="view-WF-07">
       <div class="breadcrumbs">
-        <button type="button" class="crumb-link" onclick="navigate('WF-01')">Главная</button> /
-        <button type="button" class="crumb-link" onclick="navigate('WF-06')">Новости</button> /
+        <span class="crumb-link" onclick="navigate('WF-01')">Главная</span> /
+        <span class="crumb-link" onclick="navigate('WF-06')">Новости</span> /
         <span id="newsCrumbTitle">Публикация</span>
       </div>
       <div class="card">
@@ -710,57 +684,53 @@
           <p style="margin-bottom:18px;">Администрация школы выражает благодарность педагогам-наставникам за качественную подготовку призеров и победителей.</p>
         </div>
         <div>
-          <button type="button" class="btn btn-secondary" onclick="navigate('WF-06')">← Вернуться к списку новостей</button>
+          <button class="btn btn-secondary" onclick="navigate('WF-06')">← Вернуться к списку новостей</button>
         </div>
       </div>
     </section>
 
     <!-- WF-08: ДОКУМЕНТЫ И МЕНЮ -->
     <section class="page-view" id="view-WF-08">
-      <div class="breadcrumbs"><button type="button" class="crumb-link" onclick="navigate('WF-01')">Главная</button> / <span>Документы и меню</span></div>
+      <div class="breadcrumbs"><span class="crumb-link" onclick="navigate('WF-01')">Главная</span> / <span>Документы и меню</span></div>
       <h1>Документы и ежедневное меню</h1>
       <span class="badge-date" id="docsActualBadge">Актуально на: 19.11.2026</span>
 
       <div class="tabs-bar">
-        <button type="button" class="tab-btn active" id="docTabMenu" onclick="switchDocTab('menu')">Ежедневное меню столовой</button>
-        <button type="button" class="tab-btn" id="docTabForms" onclick="switchDocTab('forms')">Бланки заявлений родителям</button>
-        <button type="button" class="tab-btn" id="docTabOrders" onclick="switchDocTab('orders')">Приказы и регламенты</button>
+        <button class="tab-btn active" id="docTabMenu" onclick="switchDocTab('menu')">Ежедневное меню столовой</button>
+        <button class="tab-btn" id="docTabForms" onclick="switchDocTab('forms')">Бланки заявлений родителям</button>
+        <button class="tab-btn" id="docTabOrders" onclick="switchDocTab('orders')">Приказы и регламенты</button>
       </div>
 
       <div id="docDateFilterBar" style="margin-bottom:14px; display:flex; gap:10px; align-items:center; flex-wrap:wrap;">
-        <label for="docDateFilter" style="font-weight:600; font-size:14px;">Фильтр по дате:</label>
+        <label style="font-weight:600; font-size:14px;">Фильтр по дате:</label>
         <input type="date" id="docDateFilter" class="input-field" style="width:auto;" value="2026-11-19" onchange="applyDocDateFilter(this.value)">
-        <button type="button" class="btn btn-ghost btn-sm" onclick="resetDocDateFilter()">Сбросить</button>
-        <span id="docFilterStatus" style="font-size:13px; color:var(--accent); font-weight:500;" role="status" aria-live="polite"></span>
+        <span id="docFilterStatus" style="font-size:13px; color:var(--accent); font-weight:500;"></span>
       </div>
 
       <div id="docMenuBlock">
-        <div class="table-scroll"><table class="data-table">
+        <table class="data-table">
           <thead>
             <tr><th>Наименование файла</th><th>Дата</th><th>Формат / Размер</th><th>Скачать</th></tr>
           </thead>
           <tbody>
-            <tr data-date="2026-11-19">
+            <tr>
               <td><strong>Ежедневное меню горячего питания (1–4 классы)</strong></td>
               <td class="menu-date-cell">19.11.2026</td>
               <td>XLSX • 48 КБ</td>
-              <td><button type="button" class="btn btn-primary btn-sm" onclick="simulateDownload('menu_1_4_19_11_2026.xlsx')">Скачать XLSX</button></td>
+              <td><button class="btn btn-primary btn-sm" onclick="simulateDownload('menu_1_4_19_11_2026.xlsx')">Скачать XLSX</button></td>
             </tr>
-            <tr data-date="2026-11-19">
+            <tr>
               <td><strong>Ежедневное меню горячего питания (5–11 классы)</strong></td>
               <td class="menu-date-cell">19.11.2026</td>
               <td>XLSX • 52 КБ</td>
-              <td><button type="button" class="btn btn-primary btn-sm" onclick="simulateDownload('menu_5_11_19_11_2026.xlsx')">Скачать XLSX</button></td>
+              <td><button class="btn btn-primary btn-sm" onclick="simulateDownload('menu_5_11_19_11_2026.xlsx')">Скачать XLSX</button></td>
             </tr>
           </tbody>
-        </table></div>
-        <div class="alert alert-info" id="docMenuEmpty" style="display:none;">
-          На выбранную дату документы не опубликованы. Доступные даты меню: <strong>19.11.2026</strong>.
-        </div>
+        </table>
       </div>
 
       <div id="docFormsBlock" style="display:none;">
-        <div class="table-scroll"><table class="data-table">
+        <table class="data-table">
           <thead>
             <tr><th>Наименование бланка</th><th>Дата обновления</th><th>Формат</th><th>Скачать</th></tr>
           </thead>
@@ -769,20 +739,20 @@
               <td><strong>Заявление о приеме ребенка в 1 класс (форма 2026)</strong></td>
               <td>01.11.2026</td>
               <td>PDF • 120 КБ</td>
-              <td><button type="button" class="btn btn-primary btn-sm" onclick="simulateDownload('zayavlenie_1_klass.pdf')">Скачать PDF</button></td>
+              <td><button class="btn btn-primary btn-sm" onclick="simulateDownload('zayavlenie_1_klass.pdf')">Скачать PDF</button></td>
             </tr>
             <tr>
               <td><strong>Заявление в пришкольный летний лагерь</strong></td>
               <td>10.11.2026</td>
               <td>DOCX • 64 КБ</td>
-              <td><button type="button" class="btn btn-primary btn-sm" onclick="simulateDownload('zayavlenie_lager.docx')">Скачать DOCX</button></td>
+              <td><button class="btn btn-primary btn-sm" onclick="simulateDownload('zayavlenie_lager.docx')">Скачать DOCX</button></td>
             </tr>
           </tbody>
-        </table></div>
+        </table>
       </div>
 
       <div id="docOrdersBlock" style="display:none;">
-        <div class="table-scroll"><table class="data-table">
+        <table class="data-table">
           <thead>
             <tr><th>Документ</th><th>Номер и дата</th><th>Формат</th><th>Скачать</th></tr>
           </thead>
@@ -791,16 +761,16 @@
               <td><strong>Календарный учебный график на 2026–2027 учебный год</strong></td>
               <td>Приказ № 112 от 01.09.2026</td>
               <td>PDF • 310 КБ</td>
-              <td><button type="button" class="btn btn-primary btn-sm" onclick="simulateDownload('grafik_2026_2027.pdf')">Скачать PDF</button></td>
+              <td><button class="btn btn-primary btn-sm" onclick="simulateDownload('grafik_2026_2027.pdf')">Скачать PDF</button></td>
             </tr>
           </tbody>
-        </table></div>
+        </table>
       </div>
     </section>
 
     <!-- WF-09: КОНТАКТЫ И ОБРАТНАЯ СВЯЗЬ -->
     <section class="page-view" id="view-WF-09">
-      <div class="breadcrumbs"><button type="button" class="crumb-link" onclick="navigate('WF-01')">Главная</button> / <span>Контакты и обратная связь</span></div>
+      <div class="breadcrumbs"><span class="crumb-link" onclick="navigate('WF-01')">Главная</span> / <span>Контакты и обратная связь</span></div>
       <h1>Контакты и электронная приемная</h1>
 
       <div class="grid-2">
@@ -824,8 +794,8 @@
             </div>
 
             <div class="form-group">
-              <label class="form-label" for="contactTopic">Тема обращения *</label>
-              <select id="contactTopic" class="input-field" onchange="onContactTopicChange()">
+              <label class="form-label">Тема обращения *</label>
+              <select id="contactTopic" class="input-field">
                 <option value="general">Общий вопрос администрации</option>
                 <option value="vacancy">Вопрос по вакансии / Отправка резюме</option>
                 <option value="admission">Прием и перевод в школу</option>
@@ -834,26 +804,26 @@
             </div>
 
             <div class="form-group">
-              <label class="form-label" for="contactName">Ваше ФИО *</label>
-              <input type="text" id="contactName" class="input-field" placeholder="Например: Смирнова Анна Сергеевна" autocomplete="name">
+              <label class="form-label">Ваше ФИО *</label>
+              <input type="text" id="contactName" class="input-field" placeholder="Например: Смирнова Анна Сергеевна">
               <div class="error-hint" id="errName">Пожалуйста, укажите ваше ФИО (не менее 3 символов).</div>
             </div>
 
             <div class="form-group">
-              <label class="form-label" for="contactEmail">Email для ответа *</label>
-              <input type="email" id="contactEmail" class="input-field" placeholder="name@example.ru" autocomplete="email">
+              <label class="form-label">Email для ответа *</label>
+              <input type="email" id="contactEmail" class="input-field" placeholder="name@example.ru">
               <div class="error-hint" id="errEmail">Укажите корректный адрес электронной почты с символом @.</div>
             </div>
 
             <div class="form-group">
-              <label class="form-label" for="contactMsg">Текст сообщения / Ссылка на резюме *</label>
+              <label class="form-label">Текст сообщения / Ссылка на резюме *</label>
               <textarea id="contactMsg" class="input-field" rows="3" placeholder="Опишите ваш вопрос или укажите опыт работы..."></textarea>
               <div class="error-hint" id="errMsg">Текст обращения не может быть пустым.</div>
             </div>
 
             <div style="display:flex; gap:10px; flex-wrap:wrap;">
-              <button type="button" class="btn btn-primary" onclick="submitContactForm()">Отправить обращение</button>
-              <button type="button" class="btn btn-ghost" onclick="resetContactForm()">Очистить поля</button>
+              <button class="btn btn-primary" onclick="submitContactForm()">Отправить обращение</button>
+              <button class="btn btn-ghost" onclick="resetContactForm()">Очистить поля</button>
             </div>
           </div>
         </div>
@@ -862,7 +832,7 @@
 
     <!-- WF-10: ВХОД И ЛИЧНЫЙ КАБИНЕТ -->
     <section class="page-view" id="view-WF-10">
-      <div class="breadcrumbs"><button type="button" class="crumb-link" onclick="navigate('WF-01')">Главная</button> / <span>Вход в личный кабинет</span></div>
+      <div class="breadcrumbs"><span class="crumb-link" onclick="navigate('WF-01')">Главная</span> / <span>Вход в личный кабинет</span></div>
       <h1>Авторизация сотрудников</h1>
 
       <div class="alert alert-warn">
@@ -876,16 +846,16 @@
               <strong>Ошибка авторизации:</strong> неверный логин или пустой пароль. Логин сохранен для исправления.
             </div>
             <div class="form-group">
-              <label class="form-label" for="loginUser">Служебный логин или Email *</label>
-              <input type="text" id="loginUser" class="input-field" placeholder="operator@school98.ru" autocomplete="username">
+              <label class="form-label">Служебный логин или Email *</label>
+              <input type="text" id="loginUser" class="input-field" placeholder="operator@school98.ru">
             </div>
             <div class="form-group">
-              <label class="form-label" for="loginPass">Пароль *</label>
-              <input type="password" id="loginPass" class="input-field" placeholder="Введите пароль" autocomplete="current-password">
+              <label class="form-label">Пароль *</label>
+              <input type="password" id="loginPass" class="input-field" placeholder="Введите пароль">
             </div>
             <div style="display:flex; gap:10px;">
-              <button type="button" class="btn btn-primary" onclick="submitLogin()">Войти в панель</button>
-              <button type="button" class="btn btn-ghost" onclick="navigate('WF-01')">На главную</button>
+              <button class="btn btn-primary" onclick="submitLogin()">Войти в панель</button>
+              <button class="btn btn-ghost" onclick="navigate('WF-01')">На главную</button>
             </div>
           </div>
         </div>
@@ -894,7 +864,7 @@
 
     <!-- WF-11: РЕЗУЛЬТАТЫ ПОИСКА + СОСТОЯНИЕ ЗАГРУЗКИ -->
     <section class="page-view" id="view-WF-11">
-      <div class="breadcrumbs"><button type="button" class="crumb-link" onclick="navigate('WF-01')">Главная</button> / <span>Результаты поиска</span></div>
+      <div class="breadcrumbs"><span class="crumb-link" onclick="navigate('WF-01')">Главная</span> / <span>Результаты поиска</span></div>
       <h1>Поиск по сайту: «<span id="searchQueryDisplay">меню</span>»</h1>
 
       <!-- Состояние загрузки (Скелетон) -->
@@ -909,7 +879,7 @@
 
     <!-- WF-12: ПУСТОЙ РЕЗУЛЬТАТ ПОИСКА -->
     <section class="page-view" id="view-WF-12">
-      <div class="breadcrumbs"><button type="button" class="crumb-link" onclick="navigate('WF-01')">Главная</button> / <span>Результаты поиска</span></div>
+      <div class="breadcrumbs"><span class="crumb-link" onclick="navigate('WF-01')">Главная</span> / <span>Результаты поиска</span></div>
       <h1>По запросу «<span id="emptyQueryDisplay">миню сентябрь</span>» ничего не найдено</h1>
 
       <div class="alert alert-info">
@@ -921,9 +891,9 @@
           <div class="card-title">Рекомендуемые действия для продолжения работы:</div>
           <p class="card-desc">Проверьте правильность написания слов в строке поиска вверху страницы или перейдите напрямую в нужный раздел:</p>
           <div style="display:flex; gap:10px; flex-wrap:wrap;">
-            <button type="button" class="btn btn-primary" onclick="openDocsTab('menu')">Перейти в «Документы и меню» →</button>
-            <button type="button" class="btn btn-secondary" onclick="navigate('WF-04')">Открыть «Вакансии и места»</button>
-            <button type="button" class="btn btn-ghost" onclick="navigate('WF-03')">Правила приема в школу</button>
+            <button class="btn btn-primary" onclick="openDocsTab('menu')">Перейти в «Документы и меню» →</button>
+            <button class="btn btn-secondary" onclick="navigate('WF-04')">Открыть «Вакансии и места»</button>
+            <button class="btn btn-ghost" onclick="navigate('WF-03')">Правила приема в школу</button>
           </div>
         </div>
       </div>
@@ -931,7 +901,7 @@
 
     <!-- WF-14: СОСТОЯНИЕ УСПЕШНОЙ ОТПРАВКИ / ОПЕРАЦИИ -->
     <section class="page-view" id="view-WF-14">
-      <div class="breadcrumbs"><button type="button" class="crumb-link" onclick="navigate('WF-01')">Главная</button> / <span>Статус операции</span></div>
+      <div class="breadcrumbs"><span class="crumb-link" onclick="navigate('WF-01')">Главная</span> / <span>Статус операции</span></div>
       <div class="alert alert-success">
         <strong>Операция успешно выполнена!</strong> Ваше обращение зарегистрировано в системе школы.
       </div>
@@ -940,8 +910,8 @@
           <div class="card-title" id="successTitle">Обращение № 2026-108 принято к рассмотрению</div>
           <p class="card-desc" id="successDesc">Уведомление направлено на указанный вами адрес электронной почты. Регламентный срок ответа администрации — до 3 рабочих дней.</p>
           <div style="display:flex; gap:10px; flex-wrap:wrap;">
-            <button type="button" class="btn btn-primary" onclick="navigate('WF-01')">Вернуться на главную</button>
-            <button type="button" class="btn btn-secondary" onclick="navigate('WF-09')">Отправить новое обращение</button>
+            <button class="btn btn-primary" onclick="navigate('WF-01')">Вернуться на главную</button>
+            <button class="btn btn-secondary" onclick="navigate('WF-09')">Отправить новое обращение</button>
           </div>
         </div>
       </div>
@@ -1012,22 +982,13 @@
     window._toastTimer = setTimeout(() => toast.classList.remove('visible'), 3200);
   }
 
-  function toggleContrast() {
-    const isOn = document.body.classList.toggle('high-contrast');
-    const btn = document.getElementById('contrastToggle');
-    if (btn) btn.setAttribute('aria-pressed', String(isOn));
-    showToast(isOn ? 'Включен режим повышенной контрастности' : 'Обычный режим отображения');
-  }
-
   function navigate(pageId, showLoader = false) {
     document.querySelectorAll('.page-view').forEach(el => el.classList.remove('active-view'));
     const target = document.getElementById('view-' + pageId);
     if (target) target.classList.add('active-view');
 
-    // Для страницы отдельной новости подсвечиваем раздел «Новости и события»
-    const navTarget = pageId === 'WF-07' ? 'WF-06' : pageId;
     document.querySelectorAll('.nav-item').forEach(btn => {
-      btn.classList.toggle('active', btn.getAttribute('data-target') === navTarget);
+      btn.classList.toggle('active', btn.getAttribute('data-target') === pageId);
     });
 
     if (pageId === 'WF-11') {
@@ -1082,15 +1043,12 @@
           <div class="card-title">${item.title}</div>
           <div class="card-desc">${item.desc}</div>
         </div>
-        <div><button type="button" class="btn btn-primary btn-sm" id="srchBtn_${idx}">${item.actionLabel}</button></div>
+        <div><button class="btn btn-primary btn-sm" id="srchBtn_${idx}">${item.actionLabel}</button></div>
       `;
       container.appendChild(card);
       document.getElementById('srchBtn_' + idx).onclick = item.action;
     });
-    // Показываем результаты после короткой имитации загрузки, а не вместе со скелетоном
-    container.style.visibility = 'hidden';
     navigate('WF-11', true);
-    setTimeout(() => { container.style.visibility = ''; }, 500);
   }
 
   function quickSearch(query) {
@@ -1116,36 +1074,11 @@
   }
 
   function applyDocDateFilter(isoDate) {
-    const rows = document.querySelectorAll('#docMenuBlock tbody tr');
-    const empty = document.getElementById('docMenuEmpty');
-    const status = document.getElementById('docFilterStatus');
-
-    if (!isoDate) {
-      rows.forEach(row => { row.style.display = ''; });
-      empty.style.display = 'none';
-      status.textContent = '';
-      return;
-    }
-
+    if (!isoDate) return;
     const parts = isoDate.split('-');
     const ruDate = parts[2] + '.' + parts[1] + '.' + parts[0];
-    let visibleCount = 0;
-
-    rows.forEach(row => {
-      const isMatch = row.getAttribute('data-date') === isoDate;
-      row.style.display = isMatch ? '' : 'none';
-      if (isMatch) visibleCount++;
-    });
-
-    empty.style.display = visibleCount ? 'none' : 'block';
-    status.textContent = visibleCount
-      ? 'Показаны документы за ' + ruDate
-      : 'На ' + ruDate + ' документов нет';
-  }
-
-  function resetDocDateFilter() {
-    document.getElementById('docDateFilter').value = '';
-    applyDocDateFilter('');
+    document.querySelectorAll('.menu-date-cell').forEach(td => td.textContent = ruDate);
+    document.getElementById('docFilterStatus').textContent = 'Показаны документы за ' + ruDate;
   }
 
   function openVacancyTab(tab) {
@@ -1158,12 +1091,6 @@
     document.getElementById('vacSeatsBlock').style.display = tab === 'seats' ? 'block' : 'none';
     document.getElementById('tabVacTeachers').classList.toggle('active', tab === 'teachers');
     document.getElementById('tabVacSeats').classList.toggle('active', tab === 'seats');
-  }
-
-  function onContactTopicChange() {
-    const topic = document.getElementById('contactTopic').value;
-    const banner = document.getElementById('vacancyPrefillBanner');
-    if (banner && topic !== 'vacancy') banner.style.display = 'none';
   }
 
   function applyForVacancy(roleName) {
@@ -1207,7 +1134,7 @@
       document.getElementById('errName').classList.add('visible');
       hasError = true;
     }
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
+    if (!email.includes('@') || !email.includes('.')) {
       document.getElementById('contactEmail').classList.add('input-error');
       document.getElementById('errEmail').classList.add('visible');
       hasError = true;
